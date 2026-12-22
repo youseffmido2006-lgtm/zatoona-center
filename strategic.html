@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>امتحان الإدارة الاستراتيجية الشامل — سنتر زتونة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #091d13;
+      --primary: #0d2b1d;
+      --card: #133a27;
+      --gold: #d4af37;
+      --gold-bright: #f1c40f;
+      --text: #f4f7f5;
+      --muted: #a9c4b5;
+      --border: rgba(212, 175, 55, 0.28);
+      --danger: #e74c3c;
+      --success: #2ecc71;
+      --locked: #244736;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    body {
+      background: radial-gradient(circle at top right, #14402b 0%, var(--bg-dark) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      position: relative;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M60 15 C80 35 80 75 60 105 C40 75 40 35 60 15 Z' fill='%23d4af37'/%3E%3C/svg%3E");
+      background-size: 140px 140px;
+      z-index: 0;
+    }
+    .wrap { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; padding: 14px 14px 40px; }
+
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      background: rgba(13, 43, 29, 0.94); border: 1px solid var(--border); border-radius: 14px;
+      padding: 10px 14px; margin-bottom: 16px; position: sticky; top: 8px; z-index: 20;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; }
+    .brand svg { width: 32px; height: 32px; }
+    .brand span { font-weight: 800; color: var(--gold-bright); font-size: 0.98rem; }
+
+    .timer {
+      background: var(--bg-dark); border: 1px solid var(--gold); color: var(--gold-bright);
+      padding: 5px 12px; border-radius: 10px; font-weight: 800; font-size: 1rem; letter-spacing: 1px;
+    }
+    .timer.danger { border-color: var(--danger); color: #ff6b6b; animation: pulse 1s infinite; }
+    @keyframes pulse { 50% { opacity: 0.65; } }
+
+    .btn {
+      border: none; border-radius: 10px; padding: 9px 16px; font-weight: 700; font-size: 0.9rem;
+      cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 6px;
+      text-decoration: none; justify-content: center;
+    }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-bright)); color: #091d13; }
+    .btn-outline { background: transparent; color: var(--gold); border: 1px solid var(--border); }
+    .btn-danger { background: rgba(231, 76, 60, 0.16); color: #ff8a80; border: 1px solid rgba(231, 76, 60, 0.4); }
+    .btn-sm { padding: 6px 12px; font-size: 0.82rem; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px;
+      margin-bottom: 16px;
+    }
+    .start-box { text-align: center; padding: 30px 18px; }
+    .start-box h1 { color: var(--gold-bright); font-size: 1.5rem; margin: 10px 0 6px; }
+    .start-box p { color: var(--muted); font-size: 0.95rem; margin-bottom: 18px; }
+    .info-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 22px; }
+    .pill {
+      background: var(--primary); border: 1px solid var(--border); border-radius: 99px;
+      padding: 6px 14px; font-size: 0.85rem; color: var(--gold);
+    }
+
+    .q-meta {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    .q-badge {
+      background: rgba(212, 175, 55, 0.14); color: var(--gold-bright);
+      padding: 4px 12px; border-radius: 99px; font-size: 0.82rem; font-weight: 700;
+    }
+    .q-text { font-size: 1.12rem; font-weight: 700; line-height: 1.7; margin-bottom: 18px; }
+
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .opt {
+      background: var(--primary); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 14px; cursor: pointer; display: flex; align-items: center; gap: 10px;
+      transition: 0.15s; font-size: 0.98rem;
+    }
+    .opt:hover { border-color: var(--gold); }
+    .opt.selected { border-color: var(--gold-bright); background: rgba(212, 175, 55, 0.18); }
+    .opt-letter {
+      width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--gold);
+      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.82rem;
+      color: var(--gold-bright); flex-shrink: 0;
+    }
+
+    .actions {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      flex-wrap: wrap; margin-top: 20px;
+    }
+
+    .progress-bar { width: 100%; height: 8px; background: var(--bg-dark); border-radius: 99px; overflow: hidden; margin-bottom: 14px; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-bright)); transition: width 0.25s; }
+
+    .nav-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 6px; margin-top: 10px; }
+    .nav-btn {
+      background: var(--primary); border: 1px solid var(--border); color: var(--text);
+      border-radius: 8px; padding: 6px 0; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    }
+    .nav-btn.active { border-color: var(--gold-bright); background: var(--gold); color: #091d13; }
+    .nav-btn.locked { background: var(--locked); border-color: rgba(46, 204, 113, 0.45); color: #9be8ba; cursor: not-allowed; }
+    .nav-btn.skipped { border-color: #f39c12; color: #f8c471; }
+
+    /* النتائج والمراجعة */
+    .score-box { text-align: center; padding: 18px; }
+    .score-big { font-size: 2.6rem; font-weight: 900; color: var(--gold-bright); }
+    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 16px 0; }
+    .stat { background: var(--primary); border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: center; }
+    .stat b { font-size: 1.25rem; color: var(--gold-bright); display: block; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+
+    .rev-item {
+      background: var(--primary); border-radius: 12px; padding: 14px; margin-bottom: 12px;
+      border-right: 4px solid var(--border);
+    }
+    .rev-item.correct { border-right-color: var(--success); }
+    .rev-item.wrong { border-right-color: var(--danger); }
+    .rev-q { font-weight: 700; margin-bottom: 8px; line-height: 1.6; }
+    .rev-line { font-size: 0.88rem; margin-top: 4px; color: var(--muted); }
+    .rev-line strong.ok { color: #58e68d; }
+    .rev-line strong.bad { color: #ff8a80; }
+    .rev-ref {
+      margin-top: 8px; background: rgba(212, 175, 55, 0.1); border: 1px solid var(--border);
+      padding: 6px 10px; border-radius: 8px; font-size: 0.83rem; color: var(--gold-bright);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 6C46 18 48 40 32 58C16 40 18 18 32 6Z" fill="#d4af37"/>
+          <path d="M32 14V52" stroke="#0d2b1d" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <span>الإدارة الاستراتيجية — سنتر زتونة</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <div class="timer hidden" id="timer">02:00:00</div>
+        <a href="index.html" class="btn btn-outline btn-sm">العودة للبوابة</a>
+      </div>
+    </div>
+
+    <!-- شاشة البداية -->
+    <div class="card start-box" id="startScreen">
+      <svg width="60" height="60" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M32 6C46 18 48 40 32 58C16 40 18 18 32 6Z" fill="#d4af37"/>
+        <path d="M32 14V52" stroke="#0d2b1d" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <h1>الامتحان الشامل في الإدارة الاستراتيجية</h1>
+      <p>يغطي المنهج كاملاً (الفصول 1 إلى 8) بتصحيح تلقائي فوري مع مكان التصحيح في المنهج.</p>
+      <div class="info-pills">
+        <span class="pill">65 سؤالاً</span>
+        <span class="pill">10 صح وخطأ</span>
+        <span class="pill">55 اختيار من متعدد</span>
+        <span class="pill">المدة: ساعتان</span>
+        <span class="pill">السؤال المعتمد يُقفل نهائياً 🔒</span>
+      </div>
+      <button class="btn btn-gold" onclick="startExam()">ابدأ الامتحان الآن</button>
+    </div>
+
+    <!-- شاشة الامتحان -->
+    <div id="examScreen" class="hidden">
+      <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+      <div class="card">
+        <div class="q-meta">
+          <span class="q-badge" id="qCounter">سؤال 1 من 65</span>
+          <span class="q-badge" id="qSection">القسم الأول: صح وخطأ</span>
+        </div>
+        <div class="q-text" id="qText"></div>
+        <div class="options" id="optionsBox"></div>
+        <div class="actions">
+          <button class="btn btn-outline" id="skipBtn" onclick="skipQuestion()">تخطي والعودة لاحقاً ⏭</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-danger btn-sm" onclick="confirmFinish()">إنهاء الامتحان وتصحيح</button>
+            <button class="btn btn-gold" id="lockNextBtn" onclick="lockAndNext()">اعتماد الإجابة والتالي 🔒</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; font-size:0.85rem; color:var(--muted);">
+          <span>خريطة الأسئلة (المقفول 🔒 لا يمكن الرجوع له)</span>
+          <span id="navStats"></span>
+        </div>
+        <div class="nav-grid" id="navGrid"></div>
+      </div>
+    </div>
+
+    <!-- شاشة النتيجة -->
+    <div id="resultScreen" class="hidden">
+      <div class="card score-box">
+        <h2 style="color:var(--gold-bright);">نتيجة الامتحان</h2>
+        <div class="score-big" id="scoreText">0 / 65</div>
+        <div id="percentText" style="color:var(--muted); margin-top:4px;"></div>
+        <div class="stats-row" id="statsRow"></div>
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:12px;">
+          <a href="index.html" class="btn btn-gold">العودة للبوابة</a>
+          <button class="btn btn-outline" onclick="location.reload()">إعادة الامتحان</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="color:var(--gold-bright); margin-bottom:10px;">المراجعة التفصيلية ومكان التصحيح</h3>
+        <div class="filters">
+          <button class="btn btn-gold btn-sm" onclick="renderReview('all')">الكل (65)</button>
+          <button class="btn btn-outline btn-sm" onclick="renderReview('wrong')">الخاطئة والمتروكة</button>
+          <button class="btn btn-outline btn-sm" onclick="renderReview('correct')">الصحيحة</button>
+        </div>
+        <div id="reviewList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      // === القسم الأول: 10 أسئلة صح وخطأ ===
+      { type: "tf", q: "تقتصر الإدارة الاستراتيجية على صياغة الاستراتيجية فقط دون الحاجة لمتابعة التنفيذ أو التقييم.", a: 1, ref: "الفصل الأول: مفهوم ومراحل الإدارة الاستراتيجية (الصياغة، التنفيذ، التقييم والرقابة)." },
+      { type: "tf", q: "تعبر رسالة المنظمة (Mission) عن الغرض الأساسي لوجودها وما الذي تقدمه حالياً ولماذا توجد.", a: 0, ref: "الفصل الثاني: الفرق بين الرؤية المستقبلية والرسالة الحالية للمنظمة." },
+      { type: "tf", q: "يُعد تحليل PESTEL أداة لفحص البيئة الداخلية للمنظمة ونقاط قوتها وضعفها.", a: 1, ref: "الفصل الثالث: تحليل البيئة الخارجية الكلية (PESTEL) مقابل الداخلية." },
+      { type: "tf", q: "وفق نموذج القوى الخمس لبورتر، كلما زادت حدة التنافس بين الشركات القائمة زادت جاذبية الصناعة.", a: 1, ref: "الفصل الثالث: قوى بورتر الخمس وتأثيرها على ربحية الصناعة." },
+      { type: "tf", q: "تُمثل الموارد النادرة والقيمة والصعبة التقليد وغير القابلة للاستبدال أساس الميزة التنافسية المستدامة في إطار VRIO.", a: 0, ref: "الفصل الرابع: إطار VRIO لتحليل الموارد الداخلية." },
+      { type: "tf", q: "استراتيجية قيادة التكلفة تهدف إلى تقديم منتج فريد بسعر مرتفع يبرره التميز العالي.", a: 1, ref: "الفصل الخامس: الاستراتيجيات التنافسية العامة لبورتر (التكلفة الأقل مقابل التمايز)." },
+      { type: "tf", q: "مصفوفة SWOT تساعد في ربط نقاط القوة والضعف الداخلية بالفرص والتهديدات الخارجية.", a: 0, ref: "الفصل السادس: أدوات صياغة واختيار الاستراتيجية (مصفوفة SWOT)." },
+      { type: "tf", q: "في مصفوفة BCG، تُصنف الوحدات ذات الحصة السوقية المنخفضة ومعدل النمو المنخفض بأنها «علامات استفهام».", a: 1, ref: "الفصل السادس: مصفوفة بوسطن (الكلاب = حصة منخفضة ونمو منخفض)." },
+      { type: "tf", q: "يتطلب التنفيذ الناجح للاستراتيجية مواءمة الهيكل التنظيمي والثقافة التنظيمية ونظام الحوافز مع الاستراتيجية المعتمدة.", a: 0, ref: "الفصل السابع: متطلبات تنفيذ الاستراتيجية." },
+      { type: "tf", q: "تعتمد بطاقة الأداء المتوازن (Balanced Scorecard) على المؤشرات المالية فقط لتقييم الأداء.", a: 1, ref: "الفصل الثامن: بطاقة الأداء المتوازن (المالي، العملاء، العمليات، التعلم والنمو)." },
+
+      // === القسم الثاني: 55 سؤال اختيار من متعدد ===
+      { type: "mcq", q: "الترتيب الصحيح لمراحل عملية الإدارة الاستراتيجية هو:", opts: ["التنفيذ ← الصياغة ← التقييم", "الصياغة ← التنفيذ ← التقييم والرقابة", "التقييم ← الصياغة ← التنفيذ", "الصياغة ← التقييم ← التنفيذ"], a: 1, ref: "الفصل الأول: مراحل الإدارة الاستراتيجية الثلاث." },
+      { type: "mcq", q: "الإجابة عن سؤال «ماذا نريد أن نصبح في المستقبل؟» تُعبر عن:", opts: ["الرسالة", "الرؤية الاستراتيجية", "الأهداف التشغيلية", "السياسات"], a: 1, ref: "الفصل الثاني: تعريف الرؤية (Vision)." },
+      { type: "mcq", q: "المستوى الاستراتيجي المسؤول عن قرارات الدخول في أسواق جديدة أو التخارج من وحدات أعمال هو:", opts: ["المستوى التشغيلي", "مستوى المنظمة ككل (Corporate)", "مستوى الوظيفة", "مستوى الإشراف المباشر"], a: 1, ref: "الفصل الأول: مستويات الاستراتيجية." },
+      { type: "mcq", q: "أي من العناصر التالية يُعد من «الرسالة» الجيدة للمنظمة؟", opts: ["أن تكون غامضة ومطولة جداً", "تحديد العملاء والمنتجات والقيم الأساسية بوضوح", "تجاهل القيم التنظيمية", "التركيز على أرباح الشهر القادم فقط"], a: 1, ref: "الفصل الثاني: خصائص صياغة الرسالة." },
+      { type: "mcq", q: "الهدف الذكي (SMART) يتسم بكل مما يلي عدا:", opts: ["محدد وقابل للقياس", "قابل للتحقيق وواقعي", "مرتبط بإطار زمني", "مطلق وغير محدد بزمن"], a: 3, ref: "الفصل الثاني: معايير الأهداف الذكية SMART." },
+      { type: "mcq", q: "في تحليل PESTEL، يشير الحرف (E) الثاني إلى العوامل:", opts: ["الاقتصادية", "البيئية (Environmental)", "التعليمية", "الإلكترونية"], a: 1, ref: "الفصل الثالث: مكونات تحليل البيئة الكلية PESTEL." },
+      { type: "mcq", q: "قوة المساومة لدى المشترين ترتفع عندما:", opts: ["يكون عدد المشترين كبيراً جداً ومشتتاً", "تكون تكلفة التحول لمنافس آخر منخفضة", "يكون المنتج فريداً ولا بديل له", "يكون المشتري غير مهتم بالسعر"], a: 1, ref: "الفصل الثالث: قوى بورتر الخمس — قوة المشترين." },
+      { type: "mcq", q: "أي مما يلي يُمثل حاجز دخول عالٍ أمام المنافسين الجدد؟", opts: ["انخفاض رأس المال المطلوب", "وفورات الحجم الكبير وولاء العملاء القوي", "سهولة الوصول لقنوات التوزيع", "انعدام القيود الحكومية"], a: 1, ref: "الفصل الثالث: تهديد الداخلين الجدد." },
+      { type: "mcq", q: "المنتجات البديلة تُشكل تهديداً أكبر على الصناعة عندما:", opts: ["تقدم جودة أفضل أو سعراً أقل بتكلفة تحول منخفضة", "تكون نادرة ومرتفعة الثمن", "تفتقر للتطور التكنولوجي", "لا تلبي نفس الحاجة"], a: 0, ref: "الفصل الثالث: تهديد المنتجات البديلة." },
+      { type: "mcq", q: "التضخم وأسعار الفائدة وأسعار الصرف تُصنف ضمن العوامل:", opts: ["القانونية", "الاقتصادية", "الاجتماعية", "التكنولوجية"], a: 1, ref: "الفصل الثالث: العوامل الاقتصادية في PESTEL." },
+      { type: "mcq", q: "في سلسلة القيمة لبورتر، أي مما يلي يُعد من الأنشطة الرئيسية (Primary Activities)؟", opts: ["إدارة الموارد البشرية", "البنية التحتية للشركة", "العمليات الإنتاجية واللوجستيات والتسويق", "التطوير التكنولوجي"], a: 2, ref: "الفصل الرابع: الأنشطة الرئيسية مقابل الداعمة في سلسلة القيمة." },
+      { type: "mcq", q: "الأنشطة الداعمة في سلسلة القيمة تشمل:", opts: ["اللوجستيات الداخلة والخارجة", "المشتريات، الموارد البشرية، التكنولوجيا، البنية التحتية", "خدمة ما بعد البيع فقط", "المبيعات والترويج"], a: 1, ref: "الفصل الرابع: الأنشطة الداعمة في سلسلة القيمة." },
+      { type: "mcq", q: "في نموذج VRIO، المورد الذي يكون قيّماً فقط لكنه ليس نادراً يمنح المنظمة:", opts: ["ميزة تنافسية مستدامة", "ميزة تنافسية مؤقتة", "تكافؤاً تنافسياً (Competitive Parity)", "ضعفاً تنافسياً"], a: 2, ref: "الفصل الرابع: مستويات الميزة في نموذج VRIO." },
+      { type: "mcq", q: "القدرات الجوهرية (Core Competencies) هي:", opts: ["أي أصل مادي تمتلكه الشركة", "مهارات وقدرات متميزة يصعب تقليدها وتميز الشركة عن منافسيها", "الديون طويلة الأجل", "رواتب العاملين فقط"], a: 1, ref: "الفصل الرابع: تحليل الموارد والقدرات الداخلية." },
+      { type: "mcq", q: "نقطة الضعف الداخلية تُمثل:", opts: ["تغيراً سلبياً في القوانين الحكومية", "دخول منافس أجنبي جديد", "قصوراً داخلياً في موارد أو قدرات المنظمة يعوق أداءها", "انخفاض القوة الشرائية في السوق"], a: 2, ref: "الفصل الرابع: التمييز بين نقاط الضعف والتهديدات." },
+      { type: "mcq", q: "عندما تسعى شركة لتخفيض تكاليفها إلى أدنى مستوى مقارنة بالمنافسين مع الحفاظ على جودة مقبولة، فإنها تطبق استراتيجية:", opts: ["التمايز", "قيادة التكلفة", "التركيز على التمايز", "التنويع غير المرتبط"], a: 1, ref: "الفصل الخامس: استراتيجية قيادة التكلفة." },
+      { type: "mcq", q: "الاستراتيجية التي تركز على خدمة شريحة سوقية ضيقة بمزايا فريدة تُسمى:", opts: ["قيادة التكلفة الشاملة", "التركيز القائم على التمايز", "التكامل الأفقي", "التصفية"], a: 1, ref: "الفصل الخامس: استراتيجيات التركيز." },
+      { type: "mcq", q: "قيام شركة سيارات بالاستحواذ على شركة إطارات تُورد لها يُعد:", opts: ["تكاملاً أمامياً", "تكاملاً خلفياً", "تكاملاً أفقياً", "تخارجاً"], a: 1, ref: "الفصل الخامس: استراتيجيات التكامل الرأسي الخلفي." },
+      { type: "mcq", q: "قيام شركة مصنّعة بشراء منافس يعمل في نفس المجال ونفس المرحلة الإنتاجية يُسمى:", opts: ["تكاملاً أفقياً", "تكاملاً خلفياً", "تكاملاً أمامياً", "تطويراً للمنتج"], a: 0, ref: "الفصل الخامس: استراتيجية التكامل الأفقي." },
+      { type: "mcq", q: "فتح متاجر بيع بالتجزئة مملوكة للمصنع لتوزيع منتجاته مباشرة للجمهور يُعد:", opts: ["تكاملاً خلفياً", "تكاملاً أمامياً", "تصفية", "تقليصاً"], a: 1, ref: "الفصل الخامس: استراتيجية التكامل الأمامي." },
+      { type: "mcq", q: "زيادة مبيعات المنتجات الحالية في الأسواق الحالية عبر الترويج والتخفيضات تُسمى:", opts: ["تطوير السوق", "تطوير المنتج", "اختراق السوق (Market Penetration)", "التنويع"], a: 2, ref: "الفصل الخامس: استراتيجيات النمو المكثف (أنسوف)." },
+      { type: "mcq", q: "دخول الشركة بمنتجها الحالي إلى منطقة جغرافية جديدة يُسمى:", opts: ["اختراق السوق", "تطوير السوق", "تطوير المنتج", "الانكماش"], a: 1, ref: "الفصل الخامس: مصفوفة أنسوف للنمو." },
+      { type: "mcq", q: "إضافة أنشطة جديدة لا ترتبط بالنشاط الأساسي للمنظمة يُعرف بـ:", opts: ["التنويع المرتبط", "التنويع غير المرتبط (Conglomerate)", "التكامل الأفقي", "اختراق السوق"], a: 1, ref: "الفصل الخامس: استراتيجيات التنويع." },
+      { type: "mcq", q: "استراتيجية «الحصاد» أو «التجريد» (Divestiture) تُستخدم عادة عندما:", opts: ["تحقق الوحدة نمواً خارقاً", "تكون وحدة الأعمال تحقق خسائر مستمرة أو ضعيفة الأداء", "يوجد فائض نقدي ضخم", "يكون السوق ناشئاً"], a: 1, ref: "الفصل الخامس: الاستراتيجيات الدفاعية/الانكماشية." },
+      { type: "mcq", q: "في مصفوفة SWOT، استراتيجية (SO - هجومية) تهدف إلى:", opts: ["استخدام نقاط القوة لاقتناص الفرص المتاحة", "معالجة نقاط الضعف لتجنب التهديدات", "استخدام القوة لتقليص التهديدات", "تقليل الخسائر فقط"], a: 0, ref: "الفصل السادس: بدائل مصفوفة SWOT (SO, WO, ST, WT)." },
+      { type: "mcq", q: "الاستراتيجية الدفاعية (WT) في مصفوفة SWOT تهدف إلى:", opts: ["التوسع السريع في السوق", "تقليل نقاط الضعف الداخلية وتجنب التهديدات الخارجية", "زيادة الأسعار", "الاستحواذ على المنافسين"], a: 1, ref: "الفصل السادس: مصفوفة SWOT — الاستراتيجية WT." },
+      { type: "mcq", q: "في مصفوفة BCG، الوحدات ذات الحصة السوقية المرتفعة ومعدل النمو المنخفض تُسمى:", opts: ["النجوم (Stars)", "علامات الاستفهام", "الأبقار الحلوب (Cash Cows)", "الكلاب (Dogs)"], a: 2, ref: "الفصل السادس: تصنيفات مصفوفة بوسطن الاستشارية." },
+      { type: "mcq", q: "الوحدات المصنفة كـ «نجوم» في مصفوفة BCG تتميز بـ:", opts: ["حصة عالية ونمو سوق عالٍ", "حصة منخفضة ونمو منخفض", "حصة عالية ونمو منخفض", "حصة منخفضة ونمو عالٍ"], a: 0, ref: "الفصل السادس: مصفوفة بوسطن الاستشارية." },
+      { type: "mcq", q: "تُستخدم «الأبقار الحلوب» عادةً لـ:", opts: ["توليد سيولة نقدية لتمويل النجوم وعلامات الاستفهام", "التصفية الفورية", "الاستثمار العنيف لرفع نمو السوق", "إيقاف النشاط"], a: 0, ref: "الفصل السادس: إدارة محفظة الأعمال في BCG." },
+      { type: "mcq", q: "الهدف من مصفوفة تخطيط الاستراتيجية الكمية (QSPM) هو:", opts: ["قياس رضا الموظفين", "المفاضلة الموضوعية بين البدائل الاستراتيجية وتحديد الأنسب", "حساب صافي الربح", "رسم الهيكل التنظيمي"], a: 1, ref: "الفصل السادس: أدوات الاختيار الاستراتيجي." },
+      { type: "mcq", q: "من العوامل المؤثرة في اختيار الاستراتيجية المناسبة:", opts: ["الثقافة التنظيمية وموقف المساهمين والموارد المتاحة", "لون شعار الشركة فقط", "أسماء المنافسين", "الموقع الجغرافي للمخازن فقط"], a: 0, ref: "الفصل السادس: محددات الاختيار الاستراتيجي." },
+      { type: "mcq", q: "الخطوة الأولى في مرحلة تنفيذ الاستراتيجية عموماً هي:", opts: ["وضع الأهداف السنوية والسياسات وتخصيص الموارد", "إلغاء الهيكل التنظيمي", "تصفية الأصول", "تجاهل الثقافة التنظيمية"], a: 0, ref: "الفصل السابع: خطوات ومتطلبات تنفيذ الاستراتيجية." },
+      { type: "mcq", q: "المبدأ الشهير «الهيكل يتبع الاستراتيجية» (Structure Follows Strategy) يُنسب إلى:", opts: ["بورتر", "ألفريد تشاندلر", "ماسلو", "تايلور"], a: 1, ref: "الفصل السابع: العلاقة بين الهيكل التنظيمي والاستراتيجية." },
+      { type: "mcq", q: "أي من الهياكل التنظيمية يُناسب الشركة المتنوعة التي تعمل في عدة منتجات وأسواق مستقلة؟", opts: ["الهيكل البسيط", "الهيكل القطاعي (Divisional)", "الهيكل الوظيفي الصارم", "عدم وجود هيكل"], a: 1, ref: "الفصل السابع: أنواع الهياكل التنظيمية." },
+      { type: "mcq", q: "مقاومة التغيير عند تنفيذ استراتيجية جديدة تنتج غالباً عن:", opts: ["وضوح الرؤية والمكافآت", "الخوف من المجهول وفقدان المزايا أو نقص المعلومات", "المشاركة الفعالة للعاملين", "التدريب الجيد"], a: 1, ref: "الفصل السابع: إدارة التغيير ومقاومة العاملين." },
+      { type: "mcq", q: "السياسات التنظيمية (Policies) دورها في التنفيذ هو:", opts: ["استبدال الأهداف الاستراتيجية", "توفير إرشادات وقواعد لتوجيه القرارات اليومية ودعم التنفيذ", "زيادة البيروقراطية فقط", "إلغاء الرقابة"], a: 1, ref: "الفصل السابع: دور السياسات في تنفيذ الاستراتيجية." },
+      { type: "mcq", q: "تخصيص الموارد الفعّال يتطلب:", opts: ["توزيع الميزانية بالتساوي بغض النظر عن الأولوية", "توجيه الموارد المالية والبشرية نحو الأولويات الاستراتيجية", "التركيز على الماضي فقط", "تجميد الاستثمار في التكنولوجيا"], a: 1, ref: "الفصل السابع: تخصيص الموارد لتنفيذ الاستراتيجية." },
+      { type: "mcq", q: "الثقافة التنظيمية الداعمة للاستراتيجية تساعد على:", opts: ["تعطيل القرارات", "توحيد سلوك العاملين وتحفيزهم نحو الأهداف المشتركة", "زيادة الصراعات الداخلية", "منع الابتكار"], a: 1, ref: "الفصل السابع: الثقافة التنظيمية ودورها في التنفيذ." },
+      { type: "mcq", q: "ربط المكافآت والحوافز بالأداء الاستراتيجي يُعد:", opts: ["أداة لتحفيز التنفيذ وتوجيه جهود المديرين نحو النتائج المطلوبة", "إهداراً للمال", "غير مرتبط بالإدارة الاستراتيجية", "خاصاً بالمستوى التشغيلي فقط"], a: 0, ref: "الفصل السابع: نظم الحوافز والمواءمة الاستراتيجية." },
+      { type: "mcq", q: "الهيكل المصفوفي (Matrix) يجمع بين:", opts: ["الخط الوظيفي والخط المنتج/المشروع", "الإدارة العليا والعملاء فقط", "العمليات والتصنيع فقط", "التخطيط والرقابة"], a: 0, ref: "الفصل السابع: الهيكل التنظيمي المصفوفي." },
+      { type: "mcq", q: "ما هو أهم سبب لفشل الكثير من الاستراتيجيات الممتازة؟", opts: ["جودة التخطيط", "ضعف التنفيذ وغياب المتابعة والالتزام القيادي", "كثرة المعلومات", "تحليل البيئة الخارجية"], a: 1, ref: "الفصل السابع: معوقات تنفيذ الاستراتيجية." },
+      { type: "mcq", q: "الأبعاد الأربعة لبطاقة الأداء المتوازن (Balanced Scorecard) هي:", opts: ["المالي، العملاء، العمليات الداخلية، التعلم والنمو", "المبيعات، الإنتاج، التسويق، التمويل", "القوة، الضعف، الفرص، التهديدات", "المنتج، السعر، المكان، الترويج"], a: 0, ref: "الفصل الثامن: أبعاد بطاقة الأداء المتوازن." },
+      { type: "mcq", q: "أولى خطوات عملية التقييم والرقابة الاستراتيجية هي:", opts: ["اتخاذ الإجراء التصحيحي فوراً", "مراجعة الأسس والافتراضات الداخلية والخارجية للاستراتيجية", "تغيير المديرين", "تعديل الميزانية دون قياس"], a: 1, ref: "الفصل الثامن: خطوات التقييم الاستراتيجي." },
+      { type: "mcq", q: "عند وجود انحراف كبير بين الأداء الفعلي والمعايير المخططة، يجب:", opts: ["تجاهل الانحراف", "تحليل الأسباب واتخاذ إجراءات تصحيحية مناسبة", "إلغاء الأهداف تماماً", "وقف النشاط فوراً"], a: 1, ref: "الفصل الثامن: القياس والإجراءات التصحيحية." },
+      { type: "mcq", q: "مؤشرات الأداء الرئيسية (KPIs) تُستخدم لـ:", opts: ["قياس مدى التقدم نحو تحقيق الأهداف الاستراتيجية", "تحديد أسعار الصرف", "إعداد القوائم الضريبية فقط", "استبدال رسالة الشركة"], a: 0, ref: "الفصل الثامن: قياس الأداء الاستراتيجي." },
+      { type: "mcq", q: "الرقابة الاستراتيجية تتميز بأنها:", opts: ["تنظر للماضي فقط", "مستمرة واستباقية وتراقب التغيرات في البيئة الداخلية والخارجية", "تتم كل عشر سنوات فقط", "تقتصر على المحاسبين"], a: 1, ref: "الفصل الثامن: خصائص الرقابة الاستراتيجية الفعّالة." },
+      { type: "mcq", q: "في بعد «العملاء» ببطاقة الأداء المتوازن، يُقاس عادة:", opts: ["معدل رضا العملاء والحصة السوقية والاحتفاظ بهم", "عدد الآلات في المصنع", "ساعات تدريب الموظفين", "معدل دوران الأصول فقط"], a: 0, ref: "الفصل الثامن: مؤشرات بطاقة الأداء المتوازن." },
+      { type: "mcq", q: "بعد «التعلم والنمو» يركز على:", opts: ["تطوير مهارات الموظفين والابتكار والبنية المعرفية والتقنية", "الضرائب الحكومية", "تكلفة الإيجارات", "سداد القروض"], a: 0, ref: "الفصل الثامن: بعد التعلم والنمو." },
+      { type: "mcq", q: "الاتساق (Consistency) كمعيار لتقييم الاستراتيجية يعني:", opts: ["ألا تتضمن الاستراتيجية أهدافاً وسياسات متعارضة فيما بينها", "أن تكون أرخص من المنافسين فقط", "أن تُكتب باللغة الإنجليزية", "أن تكون سرية"], a: 0, ref: "الفصل الثامن: معايير روميلت لتقييم الاستراتيجية." },
+      { type: "mcq", q: "الجدوى (Feasibility) كمعيار لتقييم الاستراتيجية تختبر:", opts: ["مدى إمكانية تنفيذها بالموارد المادية والبشرية والمالية المتاحة", "جمال الصياغة", "رأي المنافسين", "تاريخ تأسيس الشركة"], a: 0, ref: "الفصل الثامن: معايير تقييم الاستراتيجية." },
+      { type: "mcq", q: "التوافق (Consonance) يعني:", opts: ["تكييف الاستراتيجية مع الاتجاهات والتغيرات في البيئة الخارجية", "عدم تغيير أي شيء أبداً", "الاعتماد على منتج واحد", "تقليل عدد الموظفين"], a: 0, ref: "الفصل الثامن: معايير تقييم الاستراتيجية." },
+      { type: "mcq", q: "خطة الطوارئ (Contingency Plan) تُعد ضرورية لـ:", opts: ["مواجهة أحداث غير متوقعة قد تؤثر على تنفيذ الاستراتيجية الأساسية", "زيادة الأعباء الورقية", "إلغاء التخطيط الاستراتيجي", "استبدال الإدارة العليا"], a: 0, ref: "الفصل الثامن: التخطيط للطوارئ." },
+      { type: "mcq", q: "التحليل التنافسي (Benchmarking) يهدف إلى:", opts: ["مقارنة أداء المنظمة بأفضل الممارسات في الصناعة لتحسين الأداء", "تقليد الأخطاء", "إخفاء المعلومات الداخلية", "تقليل الجودة"], a: 0, ref: "الفصل الرابع والثامن: المقارنة المرجعية." },
+      { type: "mcq", q: "القرار الاستراتيجي يختلف عن القرار التشغيلي في أنه:", opts: ["قصير الأجل وقليل التكلفة", "طويل الأجل، يؤثر على المنظمة ككل، ويتسم بدرجة عالية من المخاطر", "يتخذه الإشراف المباشر يومياً", "يسهل التراجع عنه دون خسائر"], a: 1, ref: "الفصل الأول: خصائص القرارات الاستراتيجية." },
+      { type: "mcq", q: "الغرض النهائي للإدارة الاستراتيجية هو:", opts: ["تحقيق وتدعيم ميزة تنافسية مستدامة تضمن التفوق والاستمرار للمنظمة", "إصدار تقارير سنوية طويلة", "تقليد المنافسين حرفياً", "زيادة عدد الإدارات"], a: 0, ref: "الفصل الأول: الهدف الأساسي للإدارة الاستراتيجية." }
+    ];
+
+    let currentIdx = 0;
+    let answers = new Array(QUESTIONS.length).fill(null);
+    let locked = new Array(QUESTIONS.length).fill(false);
+    let skipped = new Array(QUESTIONS.length).fill(false);
+    let selectedTemp = null;
+    let secondsLeft = 7200; // ساعتان
+    let timerInt = null;
+
+    function startExam() {
+      document.getElementById("startScreen").classList.add("hidden");
+      document.getElementById("examScreen").classList.remove("hidden");
+      document.getElementById("timer").classList.remove("hidden");
+      renderNav();
+      showQuestion(0);
+      timerInt = setInterval(tick, 1000);
+    }
+
+    function tick() {
+      secondsLeft--;
+      const h = String(Math.floor(secondsLeft / 3600)).padStart(2, "0");
+      const m = String(Math.floor((secondsLeft % 3600) / 60)).padStart(2, "0");
+      const s = String(secondsLeft % 60).padStart(2, "0");
+      const el = document.getElementById("timer");
+      el.textContent = `${h}:${m}:${s}`;
+      if (secondsLeft <= 600) el.classList.add("danger");
+      if (secondsLeft <= 0) finishExam();
+    }
+
+    function showQuestion(idx) {
+      currentIdx = idx;
+      const item = QUESTIONS[idx];
+      selectedTemp = answers[idx];
+
+      document.getElementById("qCounter").textContent = `سؤال ${idx + 1} من ${QUESTIONS.length}`;
+      document.getElementById("qSection").textContent = item.type === "tf" ? "القسم الأول: صح وخطأ" : "القسم الثاني: اختيار من متعدد";
+      document.getElementById("qText").textContent = item.q;
+
+      const opts = item.type === "tf" ? ["صح", "خطأ"] : item.opts;
+      const letters = ["أ", "ب", "ج", "د"];
+      document.getElementById("optionsBox").innerHTML = opts.map((o, i) => `
+        <div class="opt ${selectedTemp === i ? 'selected' : ''}" onclick="selectOpt(${i})">
+          <span class="opt-letter">${item.type === "tf" ? (i === 0 ? "✓" : "✕") : letters[i]}</span>
+          <span>${o}</span>
+        </div>
+      `).join("");
+
+      const lockedCount = locked.filter(Boolean).length;
+      document.getElementById("progressFill").style.width = `${Math.round((lockedCount / QUESTIONS.length) * 100)}%`;
+      document.getElementById("navStats").textContent = `تم اعتماد: ${lockedCount} | متبقي: ${QUESTIONS.length - lockedCount}`;
+      renderNav();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function selectOpt(i) {
+      if (locked[currentIdx]) return;
+      selectedTemp = i;
+      const all = document.querySelectorAll("#optionsBox .opt");
+      all.forEach((el, k) => el.classList.toggle("selected", k === i));
+    }
+
+    function findNextUnlocked(from) {
+      for (let i = from + 1; i < QUESTIONS.length; i++) if (!locked[i]) return i;
+      for (let i = 0; i < from; i++) if (!locked[i]) return i;
+      return -1;
+    }
+
+    function lockAndNext() {
+      if (selectedTemp === null) {
+        alert("اختر إجابة أولاً أو اضغط «تخطي والعودة لاحقاً».");
+        return;
+      }
+      answers[currentIdx] = selectedTemp;
+      locked[currentIdx] = true;
+      skipped[currentIdx] = false;
+      const next = findNextUnlocked(currentIdx);
+      if (next === -1) finishExam();
+      else showQuestion(next);
+    }
+
+    function skipQuestion() {
+      skipped[currentIdx] = true;
+      const next = findNextUnlocked(currentIdx);
+      if (next !== -1) showQuestion(next);
+    }
+
+    function renderNav() {
+      document.getElementById("navGrid").innerHTML = QUESTIONS.map((_, i) => {
+        let cls = "nav-btn";
+        if (locked[i]) cls += " locked";
+        else if (i === currentIdx) cls += " active";
+        else if (skipped[i]) cls += " skipped";
+        return `<button class="${cls}" ${locked[i] ? "disabled" : `onclick="showQuestion(${i})"`}>${locked[i] ? "🔒" : i + 1}</button>`;
+      }).join("");
+    }
+
+    function confirmFinish() {
+      const rem = locked.filter(x => !x).length;
+      if (rem === 0 || confirm(`ما زال هناك ${rem} سؤالاً غير معتمد. هل تريد إنهاء الامتحان والتصحيح الآن؟`)) {
+        finishExam();
+      }
+    }
+
+    function finishExam() {
+      clearInterval(timerInt);
+      document.getElementById("examScreen").classList.add("hidden");
+      document.getElementById("timer").classList.add("hidden");
+      document.getElementById("resultScreen").classList.remove("hidden");
+
+      let totalOk = 0, tfOk = 0, mcqOk = 0;
+      QUESTIONS.forEach((item, i) => {
+        if (answers[i] === item.a) {
+          totalOk++;
+          if (item.type === "tf") tfOk++;
+          else mcqOk++;
+        }
+      });
+
+      const pct = Math.round((totalOk / QUESTIONS.length) * 100);
+      document.getElementById("scoreText").textContent = `${totalOk} / ${QUESTIONS.length}`;
+      document.getElementById("percentText").textContent = `النسبة المئوية: ${pct}%`;
+      document.getElementById("statsRow").innerHTML = `
+        <div class="stat"><b>${tfOk} / 10</b>صح وخطأ</div>
+        <div class="stat"><b>${mcqOk} / 55</b>اختيار من متعدد</div>
+        <div class="stat"><b>${QUESTIONS.length - totalOk}</b>خطأ أو متروك</div>
+      `;
+      renderReview("all");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderReview(mode) {
+      const letters = ["أ", "ب", "ج", "د"];
+      const list = document.getElementById("reviewList");
+      list.innerHTML = QUESTIONS.map((item, i) => {
+        const userAns = answers[i];
+        const isCorrect = userAns === item.a;
+        if (mode === "correct" && !isCorrect) return "";
+        if (mode === "wrong" && isCorrect) return "";
+
+        const opts = item.type === "tf" ? ["صح", "خطأ"] : item.opts;
+        const userLabel = userAns === null ? "لم تتم الإجابة" : opts[userAns];
+        const rightLabel = opts[item.a];
+
+        return `
+          <div class="rev-item ${isCorrect ? 'correct' : 'wrong'}">
+            <div class="rev-q">${i + 1}) ${item.q}</div>
+            <div class="rev-line">إجابتك: <strong class="${isCorrect ? 'ok' : 'bad'}">${userLabel}</strong></div>
+            ${!isCorrect ? `<div class="rev-line">الإجابة الصحيحة: <strong class="ok">${rightLabel}</strong></div>` : ""}
+            <div class="rev-ref">📍 مكان التصحيح: ${item.ref}</div>
+          </div>
+        `;
+      }).join("") || "<p style='color:var(--muted);'>لا توجد أسئلة في هذا التصنيف.</p>";
+    }
+  </script>
+</body>
+</html>
