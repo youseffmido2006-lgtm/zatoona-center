@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الامتحان الشامل — المحاسبة الدولية | سنتر زتونة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #091d13;
+      --primary: #0d2b1d;
+      --card: #133a27;
+      --card-hover: #184931;
+      --gold: #d4af37;
+      --gold-bright: #f1c40f;
+      --text: #f4f7f5;
+      --muted: #a9c4b5;
+      --border: rgba(212, 175, 55, 0.28);
+      --danger: #e74c3c;
+      --success: #2ecc71;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    body {
+      background: radial-gradient(circle at top right, #14402b 0%, var(--bg-dark) 62%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px 14px 48px;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    .topbar {
+      background: rgba(13, 43, 29, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+    .title-box h1 { font-size: 1.15rem; color: var(--gold-bright); font-weight: 900; }
+    .title-box span { font-size: 0.8rem; color: var(--muted); }
+    .meta-box { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .pill {
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      color: var(--gold);
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+    .pill.danger { color: #ff8a80; border-color: rgba(231, 76, 60, 0.6); }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.18s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-bright)); color: #091d13; }
+    .btn-gold:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-outline { background: transparent; color: var(--gold); border: 1px solid var(--border); }
+    .btn-outline:hover:not(:disabled) { background: rgba(212, 175, 55, 0.12); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+      margin-bottom: 16px;
+    }
+    .q-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .q-num { color: var(--gold-bright); font-weight: 900; font-size: 1rem; }
+    .q-type {
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 99px;
+    }
+    .q-text { font-size: 1.06rem; line-height: 1.8; font-weight: 700; margin-bottom: 18px; }
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .opt {
+      background: var(--primary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 16px;
+      color: var(--text);
+      text-align: right;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .opt:hover:not(:disabled) { border-color: var(--gold-bright); background: var(--card-hover); }
+    .opt.selected { border-color: var(--gold-bright); background: rgba(212, 175, 55, 0.18); }
+    .opt:disabled { cursor: not-allowed; opacity: 0.85; }
+
+    .lock-note {
+      margin-top: 12px;
+      font-size: 0.84rem;
+      color: var(--gold);
+      min-height: 20px;
+    }
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .palette {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+      gap: 7px;
+      margin-top: 10px;
+    }
+    .p-btn {
+      background: var(--primary);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 7px 0;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .p-btn.current { border-color: var(--gold-bright); color: var(--gold-bright); box-shadow: 0 0 0 1px var(--gold-bright); }
+    .p-btn.locked { background: rgba(212, 175, 55, 0.22); color: #fff; border-color: var(--gold); }
+
+    .score-big { font-size: 2.3rem; font-weight: 900; color: var(--gold-bright); margin: 8px 0; }
+    .verdict { font-size: 1.12rem; font-weight: 800; color: #58e68d; margin-bottom: 14px; }
+    .summary-list { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+    .sum-item {
+      background: var(--primary);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .ok { color: #58e68d; font-weight: 800; }
+    .bad { color: #ff8a80; font-weight: 800; }
+    .skip { color: var(--gold); font-weight: 800; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="title-box">
+        <h1>⚖️ الامتحان الشامل — المحاسبة الدولية</h1>
+        <span id="studentLabel">سنتر زتونة التعليمي</span>
+      </div>
+      <div class="meta-box">
+        <span class="pill" id="timerPill">02:00:00</span>
+        <span class="pill" id="progressPill">المجاب: 0 / 60</span>
+        <a href="index.html" class="btn btn-outline">العودة للمنصة</a>
+      </div>
+    </header>
+
+    <main id="examView">
+      <section class="card">
+        <div class="q-head">
+          <span class="q-num" id="qNum">سؤال 1 من 60</span>
+          <span class="q-type" id="qType">اختيار من متعدد</span>
+        </div>
+        <div class="q-text" id="qText"></div>
+        <div class="options" id="optionsBox"></div>
+        <div class="lock-note" id="lockNote"></div>
+        <div class="nav-row">
+          <button class="btn btn-outline" id="prevBtn" onclick="go(-1)">→ السابق</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-outline" id="nextBtn" onclick="go(1)">التالي ←</button>
+            <button class="btn btn-gold" onclick="confirmFinish()">إنهاء وتسليم الامتحان</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <strong style="color:var(--gold-bright); font-size:0.95rem;">خريطة التنقل بين الأسئلة (الأسئلة المجابة مقفولة ولا يمكن الرجوع لتعديلها)</strong>
+        <div class="palette" id="palette"></div>
+      </section>
+    </main>
+
+    <section class="card hidden" id="resultView">
+      <h2 style="color:var(--gold-bright);">نتيجة الامتحان الشامل</h2>
+      <div class="score-big" id="scoreText">0 / 60</div>
+      <div class="verdict" id="verdictText"></div>
+      <p id="statsText" style="color:var(--muted); font-size:0.92rem;"></p>
+      <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="index.html" class="btn btn-gold">العودة للمنصة</a>
+        <button class="btn btn-outline" onclick="restartExam()">إعادة المحاولة</button>
+      </div>
+      <div class="summary-list" id="summaryList"></div>
+    </section>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      // 1 - 18: سهل (أساسيات ومفاهيم مباشرة)
+      { t: "mcq", q: "تُعد المحاسبة الدولية من أحدث فروع علم المحاسبة وقد نشأت لمواجهة المشكلات المحاسبية التي تواجه:", opts: ["المنشآت الفردية المحلية فقط", "الشركات ذات النشاط الدولي ومتعددة الجنسيات", "الجمعيات الخيرية الصغيرة", "القطاعات الحكومية الإقليمية"], ans: 1 },
+      { t: "mcq", q: "أظهرت الدراسات لـ «مفهوم المحاسبة الدولية» وجود ثلاث مداخل للدراسة، منها:", opts: ["المدخل الوصفي المقارن", "المدخل الضريبي المباشر", "المدخل الجمركي البحت", "المدخل الفردي"], ans: 0 },
+      { t: "mcq", q: "المدخل الذي يوضح أثر البيئة الاجتماعية على الممارسة المحاسبية هو:", opts: ["مدخل النقاط الخاصة", "المدخل الوصفي المقارن", "المدخل النظري المقارن", "المدخل التطبيقي الفوري"], ans: 1 },
+      { t: "mcq", q: "يركز «مدخل النقاط الخاصة» أساساً على:", opts: ["تحديد أسعار الفائدة المحلية", "حصر المشكلات المحاسبية ذات الصبغة الدولية وتحليلها ووضع الحلول", "إلغاء القوائم المالية الموحدة", "مراجعة الأجور اليومية"], ans: 1 },
+      { t: "mcq", q: "تتم عملية ترجمة القوائم المالية للشركات التابعة للشركة الأم بهدف:", opts: ["إعداد القوائم المالية الموحدة", "سداد أجور العمالة المحلية", "إيقاف نشاط الفرع الأجنبي", "حساب معدل الاستهلاك السنوي"], ans: 0 },
+      { t: "mcq", q: "تعرف الشركات متعددة الجنسية بأنها:", opts: ["شركات محلية صغيرة داخل حدود الدولة", "مشاريع قليلة العدد عملاقة في حجمها ذات عمليات تصنيع في دول مختلفة", "مؤسسات حكومية لا تهدف للربح", "كيانات فردية غير مسجلة"], ans: 1 },
+      { t: "mcq", q: "من أهم خصائص الشركات متعددة الجنسية:", opts: ["صغر الحجم والاعتماد على منتج واحد", "كبر الحجم وتنوع الأنشطة", "العمل حصراً في السوق المحلي", "تجنب استخدام التكنولوجيا"], ans: 1 },
+      { t: "mcq", q: "هي الشركة التي لها فرع أجنبي أو أكثر وتعد قوائمها الموحدة:", opts: ["الشركة التابعة", "الشركة الأم", "الوكالة التجارية", "الفرع الإقليمي"], ans: 1 },
+      { t: "mcq", q: "شركة تأخذ جنسية البلد المقيمة فيه ولكنها فرع أجنبي لشركة أم خارج البلد تُسمى:", opts: ["الشركة الأم", "الشركة التابعة", "الشركة القابضة المحلية", "الشركة الشقيقة"], ans: 1 },
+      { t: "mcq", q: "العملة المستخدمة في إعداد القوائم المالية للشركة الأم تُسمى:", opts: ["العملة الرئيسية", "عملة الصرف الحر", "العملة الاحتياطية", "العملة الاستثنائية"], ans: 0 },
+      { t: "mcq", q: "العملة التي تزاول بها الشركة غالبية أنشطتها المالية أو التشغيلية تُسمى:", opts: ["العملة الأجنبية", "العملة الوظيفية", "العملة الثانوية", "عملة التصدير"], ans: 1 },
+      { t: "mcq", q: "الفروق الناتجة عن عملية ترجمة القوائم المالية من العملة الوظيفية إلى عملة تقرير أخرى هي:", opts: ["فروق التقييم الجمركي", "فروق الترجمة", "فروق التسوية الضريبية", "فروق الإهلاك"], ans: 1 },
+      { t: "mcq", q: "الهدف الأساسي لمحاسبة التغطية هو:", opts: ["زيادة حجم الخسائر المتوقعة", "تخفيض حجم الخسائر الناجمة عن تقلبات أسعار الصرف", "إلغاء العقود المالية", "تجنب إعداد الميزانيات"], ans: 1 },
+      { t: "mcq", q: "نشأت عقود الشراء الآجلة لخدمة:", opts: ["المستورد", "المصدر", "البنك المركزي فقط", "المراجع الخارجي"], ans: 0 },
+      { t: "mcq", q: "نشأت عقود البيع الآجلة لخدمة:", opts: ["المستورد", "المصدر", "الجمارك", "المساهمين المحليين"], ans: 1 },
+      { t: "mcq", q: "العملية التي تشير إلى إبرام صفقتين متزامنتين (فورية وآجلة) عبر بنك هي:", opts: ["سعر الصرف الفوري", "مقايضة العملة الأجنبية", "عقد الخيار المحلي", "الاعتماد المستندي"], ans: 1 },
+      { t: "mcq", q: "عملية يتم فيها اختفاء الشخصية الاعتبارية المستقلة للشركة المندمجة تُسمى:", opts: ["السيطرة", "حقوق الأقلية", "الاندماج", "التجزئة"], ans: 2 },
+      { t: "mcq", q: "المقابل الذي يحصل عليه قطاع داخل الشركة من قطاع آخر مقابل تحويل سلع أو خدمات هو:", opts: ["السعر التنافسي العالمي", "سعر الصرف الأجنبي", "سعر التحويل الدولي", "هامش الربح المستهدف"], ans: 2 },
+
+      // 19 - 35: متوسط (فهم وتصنيف ومعايير وواجبات)
+      { t: "mcq", q: "المدخل الذي لا يقتصر على الوصف أو المقارنة بل يهدف لبناء إطار للمحاسبة الدولية هو:", opts: ["الوصفي المقارن", "النظري المقارن", "النقاط الخاصة", "التطبيق المباشر"], ans: 1 },
+      { t: "mcq", q: "يتطلب تطبيق «المحاسبة العالمية» تعاون وتضافر الجهات العلمية والمهنية على مستوى:", opts: ["الدولة الأصلية فقط", "الإقليم العربي فقط", "العالم", "المدينة التي يوجد بها المقر"], ans: 2 },
+      { t: "mcq", q: "الانتقال بالفكر المحاسبي لمواجهة المشكلات ذات البعد الدولي يعد من أهداف:", opts: ["المحاسبة القومية", "المحاسبة الدولية", "التكاليف التقليدية", "المحاسبة الإدارية المحلية"], ans: 1 },
+      { t: "mcq", q: "تتميز إدارة الشركات متعددة الجنسية من حيث التخطيط بأنها:", opts: ["لامركزية بالكامل في كل فرع", "تدار بصورة مركزية في موطنها الأصلي وتخطط لكل قراراتها شمولياً", "عشوائية غير مخططة", "تابعة للسلطات المحلية فقط"], ans: 1 },
+      { t: "mcq", q: "اختلاف بدء ونهاية السنوات المالية للفروع والشركات التابعة يُعد من:", opts: ["مزايا التوافق", "المشاكل الأخرى الهامة للشركات ذات الطابع الدولي", "خصائص المزايا الاحتكارية", "نتائج الثورة التكنولوجية"], ans: 1 },
+      { t: "mcq", q: "تنسيق عمليات الاقتراض يُعد من واجبات المراقب المالي على مستوى:", opts: ["الشركة", "البنوك المركزية", "مصلحة الضرائب", "المراجعة الداخلية"], ans: 0 },
+      { t: "mcq", q: "تحديد الإجراءات والأساليب المحاسبية مثل طرق الإهلاك وتقييم المخزون من واجبات المراقب الإداري على مستوى:", opts: ["الشركة", "المساهمين", "العملاء", "الجمارك"], ans: 0 },
+      { t: "mcq", q: "إعداد الإقرارات الضريبية للشركة التابعة يُعد من واجبات المراقب الإداري على مستوى:", opts: ["الشركة الأم فقط", "القسم", "الشركة التابعة", "البنوك الأجنبية"], ans: 2 },
+      { t: "mcq", q: "ترتيب سياسات وتعاقدات التأمين المحلية على مستوى الشركات التابعة يدخل ضمن واجبات:", opts: ["المراقب الإداري", "المراقب المالي", "المراجع الخارجي", "إدارة التسويق"], ans: 1 },
+      { t: "mcq", q: "يعود سبب عدم قدرة «المدخل السياسي البحت» على جعل المعايير مواكبة للعصر باستمرار إلى:", opts: ["كثرة المتخصصين", "استحالة تغيير القوانين باستمرار بسبب عدم مرونة التشريع", "دعم الحكومة للقطاع الخاص", "سرعة القرارات المهنية"], ans: 1 },
+      { t: "mcq", q: "المدخل الذي يعتمد على خليط من القطاع الخاص والقطاع العام ومجموعات حكومية هو:", opts: ["السياسي البحت", "المهني الخاص", "المختلط", "الفردي"], ans: 2 },
+      { t: "mcq", q: "تطبيق معيار واحد أو قاعدة واحدة صارمة في كل الحالات عبر الدول يُسمى:", opts: ["التوافق المحاسبي", "التوحيد المحاسبي الدولي", "الإفصاح الاختياري", "المقارنة الإقليمية"], ans: 1 },
+      { t: "mcq", q: "الفرق بين سعر الصرف الجاري في تاريخ إبرام العقد وسعر الصرف الأجل المحدد مسبقاً هو:", opts: ["تكلفة الفرصة البديلة", "علاوة أو خصم الصرف", "مكاسب محققة", "ضريبة الدخل"], ans: 1 },
+      { t: "mcq", q: "الفرق بين سعر الصرف الأجل وسعر الصرف المستقبلي وقت التنفيذ الفعلي هو:", opts: ["علاوة الصرف", "تكلفة الفرصة البديلة", "العملة الوظيفية", "الاحتياطي القانوني"], ans: 1 },
+      { t: "mcq", q: "أي من التالي لا يُعد من الطرق المحاسبية الأربعة لترجمة القوائم المالية؟", opts: ["المفردات المتداولة وغير المتداولة", "المفردات النقدية وغير النقدية", "الطريقة الزمنية", "طريقة القسط الثابت والمتناقص"], ans: 3 },
+      { t: "mcq", q: "من المداخل المحاسبية للتعبير عن حقوق الأقلية في القوائم المالية الموحدة:", opts: ["مدخل الشركة القابضة ومدخل الوحدة الاقتصادية", "المدخل النقدي فقط", "مدخل التكلفة التاريخية", "المدخل الضريبي"], ans: 0 },
+      { t: "mcq", q: "أي مما يلي لا يُعد من المداخل الثلاثة الأساسية لتحديد أسعار التحويل الدولية؟", opts: ["التكاليف الداخلية", "أسعار السوق الخارجية", "الأساس التفاوضي", "التقدير الجزافي العشوائي"], ans: 3 },
+
+      // 36 - 50: أصعب + مسائل وقيود محاسبية (3 مسائل/قيود في الاختياري)
+      { t: "mcq", q: "وفقاً للمعيار الأمريكي رقم (52)، إذا كان الهدف حماية صافي الاستثمارات الأجنبية فإن مكاسب/خسائر الصرف تضاف:", opts: ["ضمن إيرادات التشغيل فوراً", "كبند مستقل لحقوق الملكية وليس قائمة الدخل", "كخصم على المخزون", "ضمن المخصصات الجمركية"], ans: 1 },
+      { t: "mcq", q: "وفقاً للمعيار الدولي رقم (21)، تظهر فروق الصرف الناشئة عن التزامات حماية صافي الاستثمار الأجنبي ضمن حقوق الملكية حتى:", opts: ["إعداد الموازنة التالية", "التخلص من صافي الاستثمارات الأجنبية فتعالج كمصروفات في قائمة الدخل", "توزيع الأرباح النقدية", "تغيير اسم الشركة"], ans: 1 },
+      { t: "mcq", q: "طبقاً لطريقة المعاملة الواحدة، تعالج فروق العملة بالنسبة للمستورد في حساب:", opts: ["المبيعات الخارجية", "المشتريات الخارجية", "رأس المال المدفوع", "الإهلاك المتراكم"], ans: 1 },
+      { t: "mcq", q: "من عيوب أسلوب الصفقة الواحدة في معالجة فروق العملة:", opts: ["صعوبة فهمه من البنوك", "عدم الاعتراف بفروق العملة في نهاية السنة المالية ومخالفته لمبدأ استقلال السنوات", "ارتفاع تكلفة الطباعة", "منع التعامل بالعملة الأجنبية"], ans: 1 },
+      { t: "mcq", q: "في عقود الصرف الآجلة لأغراض المضاربة وفق المعيار الأمريكي (52)، تُسجل العقود في تاريخ إبرام العقد وفقاً لـ:", opts: ["سعر الصرف الأجل المتفق عليه", "متوسط سعر السنوات الخمس", "سعر الصرف التاريخي قبل 10 سنوات", "السعر الجمركي التقديري"], ans: 0 },
+      { t: "mcq", q: "في تاريخ إعداد القوائم المالية بعد تقويم عقد الصرف الأجل للمضاربة، تُقفل الحسابات الاسمية وفقاً لـ:", opts: ["سعر الصرف الجاري في ذلك التاريخ", "سعر التعاقد الأصلي فقط", "معدل الفائدة المحلي", "سعر البيع بالتجزئة"], ans: 0 },
+      { t: "mcq", q: "من مؤشرات تحديد العملة الوظيفية للوحدة الأجنبية المذكورة في المذكرة:", opts: ["مؤشرات التدفقات النقدية وأسعار البيع والمصروفات", "عدد الموظفين فقط", "مساحة المقر الرئيسي", "تاريخ التأسيس"], ans: 0 },
+      { t: "mcq", q: "تُستخدم القوائم المالية الموحدة لتحقيق أربعة أغراض رئيسية، منها:", opts: ["إدماج أرصدة الحسابات واستبعاد أرباح/خسائر العمليات المتبادلة", "إلغاء دفاتر الأستاذ", "تخفيض سعر الفائدة", "دمج الضرائب المحلية في الأجور"], ans: 0 },
+      { t: "mcq", q: "في عقود التغطية لصفقات الاستيراد، إذا زاد سعر الصرف المؤجل عن سعر الشراء الفوري عند إبرام العقد، ينشأ:", opts: ["خصم صرف مؤجل", "علاوة سعر الصرف المؤجل", "إيراد فوائد دائنة", "مخصص هبوط أسعار"], ans: 1 },
+      { t: "mcq", q: "من العوامل المؤثرة في تحديد أسعار التحويل الدولية في المجموعة متعددة الجنسية:", opts: ["ضريبة دخل الشركات والتعريفات الجمركية والقيود على تحويل العملة", "لون الشعار التجاري", "عدد فروع المكتبات", "ساعات العمل الصيفية"], ans: 0 },
+      { t: "mcq", q: "تُعد «الرقابة المحاسبية للشركة الأم على الفروع المستقلة أو الشركات التابعة» ضمن:", opts: ["المشاكل الأخرى الهامة للشركات ذات الطابع الدولي", "مزايا التوافق الفوري", "مؤشرات السيولة قصيرة الأجل", "إيرادات الاستثمار"], ans: 0 },
+      { t: "mcq", q: "مسألة: تعاقدت شركة على استيراد بضائع بمبلغ 1,000,000 فرنك سويسري بسعر 5 جنيه، وعند السداد أصبح 5.20 جنيه. مقدار خسارة فروق العملة يساوي:", opts: ["100,000 جنيه", "200,000 جنيه", "520,000 جنيه", "50,000 جنيه"], ans: 1 },
+      { t: "mcq", q: "مسألة (قيد): صدّرت شركة بضائع بـ 1,000,000 دولار وسعر الصرف 50 جنيه. الطرف المدين للاعتراف الأولي في دفاتر المصدر وفق المعاملة الواحدة هو:", opts: ["حـ/ المبيعات الخارجية (50,000,000)", "حـ/ عملاء الخارج (50,000,000)", "حـ/ المشتريات الخارجية (50,000,000)", "حـ/ موردي الخارج (50,000,000)"], ans: 1 },
+      { t: "mcq", q: "مسألة (مضاربة): عقدت شركة عقد شراء آجل لـ 100,000 وحدة بسعر 3.70 وأصبح سعر التنفيذ 3.80. مقدار مكاسب فروق العملة يساوي:", opts: ["3,700", "10,000", "38,000", "1,000"], ans: 1 },
+
+      // 51 - 60: صح وخطأ (متدرجة من السهل للأصعب)
+      { t: "tf", q: "تُعد العملات الأجنبية جزءاً مهماً من أنشطة الشركات متعددة الجنسيات أو عابرة القارات.", ans: 0 },
+      { t: "tf", q: "حقوق الأقلية هي ذلك الجزء من صافي نتائج الأعمال وصافي موجودات الشركة التابعة الذي لا تمتلكه الشركة الأم مباشرة أو غير مباشرة.", ans: 0 },
+      { t: "tf", q: "تُعد السيطرة عملية تؤدي بالضرورة إلى زوال الصفة القانونية للشركة التابعة.", ans: 1 },
+      { t: "tf", q: "تقوم الفروع الخارجية بتحويل قوائم المركز الرئيسي إلى عملتها الأجنبية لإعداد القوائم المالية الموحدة.", ans: 1 },
+      { t: "tf", q: "تعني ترجمة القوائم المالية المعدة بعملة أجنبية أن يحول المركز الرئيسي قوائم الفروع إلى العملة المحلية التي يعد بها قوائمه.", ans: 0 },
+      { t: "tf", q: "تنشأ أسعار التحويل الدولية نتيجة عدم مركزية الإستراتيجية العامة مع رغبة الإدارة في تقويم أداء كل فرع.", ans: 0 },
+      { t: "tf", q: "عقود الصرف الآجلة تُستخدم بغرض الوقاية من إبرام الصفقات بالعملة الأجنبية وليس لتغطية مخاطر التقلبات.", ans: 1 },
+      { t: "tf", q: "المكاسب أو الخسائر غير المحققة تنتج من مجرد ترجمة العملة الأجنبية للقوائم المالية دون تسوية نقدية فعلية.", ans: 0 },
+      { t: "tf", q: "في طريقة المعاملة الواحدة، لا يُتطلب إجراء تسويات جردية في نهاية السنة المالية مما قد يتعارض مع مبدأ استقلال السنوات.", ans: 0 },
+      { t: "tf", q: "أسعار التحويل الدولية هي القيمة المحتسبة للسلع والخدمات المحولة بين وحدات لا تجمعها ملكية واحدة.", ans: 1 }
+    ];
+
+    const TOTAL_SECONDS = 2 * 60 * 60;
+    let current = 0;
+    let answers = Array(QUESTIONS.length).fill(null);
+    let locked = Array(QUESTIONS.length).fill(false);
+    let remaining = TOTAL_SECONDS;
+    let timerId = null;
+
+    const student = localStorage.getItem("zatoona_student");
+    if (student) {
+      document.getElementById("studentLabel").textContent = "الطالب: " + student + " — سنتر زتونة";
+    }
+
+    function renderQuestion() {
+      const item = QUESTIONS[current];
+      const isLocked = locked[current];
+      document.getElementById("qNum").textContent = `سؤال ${current + 1} من ${QUESTIONS.length}`;
+      document.getElementById("qType").textContent = item.t === "mcq" ? "اختيار من متعدد" : "صح وخطأ";
+      document.getElementById("qText").textContent = item.q;
+
+      const opts = item.t === "mcq" ? item.opts : ["صح", "خطأ"];
+      const box = document.getElementById("optionsBox");
+      box.innerHTML = opts.map((label, idx) => {
+        const selected = answers[current] === idx ? "selected" : "";
+        return `<button class="opt ${selected}" ${isLocked ? "disabled" : ""} onclick="selectAnswer(${idx})">${label}</button>`;
+      }).join("");
+
+      document.getElementById("lockNote").textContent = isLocked
+        ? "تم تسجيل إجابتك وقفل هذا السؤال ولا يمكن الرجوع لتعديله."
+        : "اختر إجابتك بعناية؛ بمجرد اختيارها سيتم قفل السؤال.";
+
+      document.getElementById("prevBtn").disabled = current === 0;
+      document.getElementById("nextBtn").disabled = current === QUESTIONS.length - 1;
+      renderPalette();
+      updateProgress();
+    }
+
+    function selectAnswer(idx) {
+      if (locked[current]) return;
+      answers[current] = idx;
+      locked[current] = true;
+      renderQuestion();
+    }
+
+    function go(delta) {
+      const next = current + delta;
+      if (next >= 0 && next < QUESTIONS.length) {
+        current = next;
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function jumpTo(idx) {
+      current = idx;
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderPalette() {
+      const pal = document.getElementById("palette");
+      pal.innerHTML = QUESTIONS.map((_, i) => {
+        const cls = [
+          "p-btn",
+          i === current ? "current" : "",
+          locked[i] ? "locked" : ""
+        ].filter(Boolean).join(" ");
+        return `<button class="${cls}" onclick="jumpTo(${i})">${i + 1}</button>`;
+      }).join("");
+    }
+
+    function updateProgress() {
+      const count = locked.filter(Boolean).length;
+      document.getElementById("progressPill").textContent = `المجاب: ${count} / ${QUESTIONS.length}`;
+    }
+
+    function startTimer() {
+      clearInterval(timerId);
+      updateTimerLabel();
+      timerId = setInterval(() => {
+        remaining--;
+        updateTimerLabel();
+        if (remaining <= 0) {
+          clearInterval(timerId);
+          finishExam(true);
+        }
+      }, 1000);
+    }
+
+    function updateTimerLabel() {
+      const h = String(Math.floor(remaining / 3600)).padStart(2, "0");
+      const m = String(Math.floor((remaining % 3600) / 60)).padStart(2, "0");
+      const s = String(remaining % 60).padStart(2, "0");
+      const pill = document.getElementById("timerPill");
+      pill.textContent = `${h}:${m}:${s}`;
+      pill.classList.toggle("danger", remaining <= 300);
+    }
+
+    function confirmFinish() {
+      const answeredCount = locked.filter(Boolean).length;
+      const msg = answeredCount < QUESTIONS.length
+        ? `لسه فيه ${QUESTIONS.length - answeredCount} سؤال غير مجاب. متأكد إنك عايز تسلم الامتحان؟`
+        : "متأكد إنك عايز تسلم الامتحان وتظهر النتيجة؟";
+      if (confirm(msg)) finishExam(false);
+    }
+
+    function getVerdict(score) {
+      if (score >= 54) return "ممتاز جداً — جاهز للفاينل بامتياز يا بطل زتونة!";
+      if (score >= 45) return "جيد جداً — مستوى قوي ومحتاج مراجعة بسيطة على المسائل والفروق.";
+      if (score >= 36) return "جيد — عدّيت كويس بس راجع التغطية والترجمة والمعايير.";
+      return "محتاج مراجعة أعمق — ارجع للمذكرة وحل التمارين خطوة بخطوة.";
+    }
+
+    function finishExam(autoSubmitted) {
+      clearInterval(timerId);
+      let correct = 0, wrong = 0, skipped = 0;
+
+      const rows = QUESTIONS.map((item, i) => {
+        const opts = item.t === "mcq" ? item.opts : ["صح", "خطأ"];
+        const userAns = answers[i];
+        let statusHtml = "";
+        if (userAns === null) {
+          skipped++;
+          statusHtml = `<span class="skip">لم يُجب (الصحيح: ${opts[item.ans]})</span>`;
+        } else if (userAns === item.ans) {
+          correct++;
+          statusHtml = `<span class="ok">صحيح (${opts[userAns]})</span>`;
+        } else {
+          wrong++;
+          statusHtml = `<span class="bad">خطأ (${opts[userAns]}) — الصحيح: ${opts[item.ans]}</span>`;
+        }
+        return `<div class="sum-item"><span><strong>س${i + 1}:</strong> ${item.q}</span>${statusHtml}</div>`;
+      }).join("");
+
+      document.getElementById("examView").classList.add("hidden");
+      document.getElementById("resultView").classList.remove("hidden");
+      document.getElementById("scoreText").textContent = `${correct} / ${QUESTIONS.length}`;
+      document.getElementById("verdictText").textContent = getVerdict(correct);
+      document.getElementById("statsText").textContent =
+        `${autoSubmitted ? "تم التسليم تلقائياً لانتهاء الوقت. " : ""}الصحيحة: ${correct} | الخاطئة: ${wrong} | غير المجابة: ${skipped}`;
+      document.getElementById("summaryList").innerHTML = rows;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function restartExam() {
+      current = 0;
+      answers = Array(QUESTIONS.length).fill(null);
+      locked = Array(QUESTIONS.length).fill(false);
+      remaining = TOTAL_SECONDS;
+      document.getElementById("resultView").classList.add("hidden");
+      document.getElementById("examView").classList.remove("hidden");
+      renderQuestion();
+      startTimer();
+    }
+
+    renderQuestion();
+    startTimer();
+  </script>
+</body>
+</html>
