@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سنتر زتونة | أسئلة الفصل الأول والتاني تلجرام (حوكمة)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #071912;
+            --bg-card: #0c261c;
+            --bg-option: #113326;
+            --bg-option-hover: #174433;
+            --gold: #d4af37;
+            --gold-light: #f3d56b;
+            --text-main: #f4f7f5;
+            --text-muted: #9eb3a8;
+            --correct: #22c55e;
+            --correct-bg: rgba(34, 197, 94, 0.16);
+            --wrong: #ef4444;
+            --wrong-bg: rgba(239, 68, 68, 0.16);
+            --border-subtle: rgba(212, 175, 55, 0.25);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+
+        body {
+            background: radial-gradient(circle at top right, #0f3224 0%, var(--bg-dark) 55%, #04100b 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 20px 14px 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container { width: 100%; max-width: 780px; }
+
+        .top-bar {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 12px; margin-bottom: 18px; flex-wrap: wrap;
+        }
+
+        .brand-badge { display: flex; align-items: center; gap: 10px; }
+
+        .brand-logo {
+            width: 44px; height: 44px; border-radius: 12px;
+            background: linear-gradient(135deg, var(--gold), #9c7a19);
+            color: #071912; font-weight: 900; font-size: 20px;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 14px rgba(212, 175, 55, 0.3);
+        }
+
+        .brand-text h1 { font-size: 1.15rem; color: var(--gold-light); font-weight: 800; line-height: 1.2; }
+        .brand-text p { font-size: 0.82rem; color: var(--text-muted); }
+
+        .back-btn {
+            text-decoration: none; color: var(--gold-light);
+            border: 1px solid var(--border-subtle); background: rgba(12, 38, 28, 0.85);
+            padding: 8px 16px; border-radius: 10px; font-size: 0.88rem; font-weight: 700;
+            transition: all 0.2s ease;
+        }
+        .back-btn:hover { background: var(--gold); color: #071912; }
+
+        .card {
+            background: var(--bg-card); border: 1px solid var(--border-subtle);
+            border-radius: 18px; padding: 24px 20px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4); margin-bottom: 18px;
+        }
+
+        .progress-wrapper { margin-bottom: 18px; }
+        .progress-meta {
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 0.88rem; color: var(--text-muted); margin-bottom: 8px; font-weight: 700;
+        }
+        .progress-meta span.highlight { color: var(--gold-light); }
+        .progress-track {
+            width: 100%; height: 10px; background: #06140e;
+            border-radius: 999px; overflow: hidden; border: 1px solid rgba(212, 175, 55, 0.15);
+        }
+        .progress-fill {
+            height: 100%; width: 0%;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
+            transition: width 0.35s ease;
+        }
+
+        .start-box { text-align: center; padding: 16px 8px; }
+        .start-box .tag {
+            display: inline-block; background: rgba(212, 175, 55, 0.14); color: var(--gold-light);
+            border: 1px solid var(--border-subtle); padding: 5px 14px; border-radius: 999px;
+            font-size: 0.84rem; font-weight: 700; margin-bottom: 14px;
+        }
+        .start-box h2 { font-size: 1.55rem; color: #fff; margin-bottom: 10px; font-weight: 800; }
+        .start-box p { color: var(--text-muted); font-size: 0.96rem; line-height: 1.7; max-width: 600px; margin: 0 auto 22px; }
+
+        .rules-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 12px; margin-bottom: 24px; text-align: right;
+        }
+        .rule-item {
+            background: #081c14; border: 1px solid rgba(212, 175, 55, 0.18);
+            border-radius: 12px; padding: 12px 14px;
+        }
+        .rule-item strong { display: block; color: var(--gold-light); font-size: 0.9rem; margin-bottom: 3px; }
+        .rule-item span { color: var(--text-muted); font-size: 0.82rem; }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold), #b8911f); color: #071912;
+            border: none; padding: 13px 30px; border-radius: 12px; font-size: 1rem;
+            font-weight: 800; cursor: pointer; transition: transform 0.15s ease, opacity 0.2s ease;
+            box-shadow: 0 6px 18px rgba(212, 175, 55, 0.28);
+        }
+        .btn-primary:hover:not(:disabled) { transform: translateY(-1px); }
+        .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
+
+        .q-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+        .q-num {
+            background: rgba(212, 175, 55, 0.15); color: var(--gold-light);
+            border: 1px solid var(--border-subtle); padding: 4px 12px; border-radius: 8px;
+            font-size: 0.85rem; font-weight: 700;
+        }
+        .q-text { font-size: 1.18rem; line-height: 1.75; font-weight: 700; color: #ffffff; margin-bottom: 20px; }
+
+        .options-list { display: flex; flex-direction: column; gap: 11px; }
+        .option-btn {
+            width: 100%; text-align: right; background: var(--bg-option);
+            border: 1px solid rgba(255, 255, 255, 0.1); color: var(--text-main);
+            padding: 14px 16px; border-radius: 12px; font-size: 0.98rem; font-weight: 600;
+            line-height: 1.55; cursor: pointer; display: flex; align-items: flex-start; gap: 12px;
+        }
+        .option-btn:hover:not(:disabled) { background: var(--bg-option-hover); border-color: var(--gold); }
+        .option-btn:disabled { cursor: default; }
+
+        .option-letter {
+            min-width: 28px; height: 28px; border-radius: 8px;
+            background: rgba(212, 175, 55, 0.16); color: var(--gold-light);
+            font-weight: 800; font-size: 0.86rem; display: flex; align-items: center;
+            justify-content: center; flex-shrink: 0; margin-top: 2px;
+        }
+        .option-btn.correct { background: var(--correct-bg); border-color: var(--correct); color: #dcfce7; }
+        .option-btn.correct .option-letter { background: var(--correct); color: #052e16; }
+        .option-btn.wrong { background: var(--wrong-bg); border-color: var(--wrong); color: #fee2e2; }
+        .option-btn.wrong .option-letter { background: var(--wrong); color: #450a0a; }
+
+        .feedback-box { margin-top: 18px; padding: 14px 16px; border-radius: 12px; display: none; line-height: 1.65; font-size: 0.95rem; }
+        .feedback-box.show { display: block; }
+        .feedback-box.is-correct { background: var(--correct-bg); border: 1px solid var(--correct); color: #dcfce7; }
+        .feedback-box.is-wrong { background: var(--wrong-bg); border: 1px solid var(--wrong); color: #fee2e2; }
+        .feedback-title { font-weight: 800; font-size: 1rem; margin-bottom: 4px; }
+        .feedback-note { color: #f3f4f6; font-size: 0.9rem; margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+        .actions-bar { display: flex; justify-content: flex-end; margin-top: 20px; }
+
+        .score-banner { text-align: center; padding: 20px 14px; border-bottom: 1px solid var(--border-subtle); margin-bottom: 22px; }
+        .score-circle {
+            width: 118px; height: 118px; margin: 0 auto 14px; border-radius: 50%;
+            border: 5px solid var(--gold); background: #081c14; display: flex;
+            flex-direction: column; align-items: center; justify-content: center;
+        }
+        .score-circle .pct { font-size: 1.7rem; font-weight: 900; color: var(--gold-light); line-height: 1.1; }
+        .score-circle .raw { font-size: 0.85rem; color: var(--text-muted); font-weight: 700; }
+        .score-stats { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-top: 12px; }
+        .stat-pill { padding: 6px 14px; border-radius: 999px; font-size: 0.88rem; font-weight: 700; }
+        .stat-pill.ok { background: var(--correct-bg); color: #86efac; border: 1px solid var(--correct); }
+        .stat-pill.bad { background: var(--wrong-bg); color: #fca5a5; border: 1px solid var(--wrong); }
+
+        .review-list { display: flex; flex-direction: column; gap: 14px; }
+        .review-item {
+            background: #081c14; border: 1px solid rgba(255, 255, 255, 0.08);
+            border-right: 4px solid var(--correct); border-radius: 12px; padding: 14px 16px;
+        }
+        .review-item.wrong-item { border-right-color: var(--wrong); }
+        .review-q { font-weight: 700; color: #fff; margin-bottom: 8px; line-height: 1.6; }
+        .review-ans { font-size: 0.9rem; line-height: 1.7; }
+        .review-ans .user-ok { color: #86efac; font-weight: 700; }
+        .review-ans .user-bad { color: #fca5a5; font-weight: 700; }
+        .review-ans .right-ans { color: var(--gold-light); font-weight: 700; }
+        .review-note { margin-top: 6px; font-size: 0.86rem; color: var(--text-muted); }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="top-bar">
+            <div class="brand-badge">
+                <div class="brand-logo">ز</div>
+                <div class="brand-text">
+                    <h1>سنتر زتونة — أسئلة السناتر المنافسة</h1>
+                    <p>أسئلة الفصل الأول والتاني تلجرام • أخلاقيات الأعمال والحوكمة</p>
+                </div>
+            </div>
+            <a href="index.html" class="back-btn">العودة للمنصة</a>
+        </div>
+
+        <div id="startScreen" class="card">
+            <div class="start-box">
+                <span class="tag">بدون وقت • تصحيح فوري</span>
+                <h2>أسئلة الفصل الأول والتاني تلجرام</h2>
+                <p>مجموعة الأسئلة الكاملة من جروب التلجرام لمادة أخلاقيات الأعمال والحوكمة (الفصل الأول والثاني)، بالترتيب الإجباري مع تصحيح فوري وتقرير نهائي.</p>
+                <div class="rules-grid">
+                    <div class="rule-item"><strong>عدد الأسئلة</strong><span id="totalCountLabel">45 سؤال اختياري</span></div>
+                    <div class="rule-item"><strong>النظام</strong><span>بدون وقت + تصحيح فوري</span></div>
+                    <div class="rule-item"><strong>الترتيب</strong><span>إجباري بدون تخطي أو رجوع</span></div>
+                    <div class="rule-item"><strong>التقرير النهائي</strong><span>مراجعة كل سؤال بإجابتك والتصحيح</span></div>
+                </div>
+                <button class="btn-primary" onclick="startQuiz()">ابدأ الحل الآن</button>
+            </div>
+        </div>
+
+        <div id="quizScreen" class="hidden">
+            <div class="progress-wrapper">
+                <div class="progress-meta">
+                    <span id="progressText">السؤال 1 من 45</span>
+                    <span class="highlight" id="liveScoreText">الدرجة: 0 / 0</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+            </div>
+            <div class="card">
+                <div class="q-header"><span class="q-num" id="qBadge">سؤال رقم 1</span></div>
+                <div class="q-text" id="qText"></div>
+                <div class="options-list" id="optionsList"></div>
+                <div class="feedback-box" id="feedbackBox">
+                    <div class="feedback-title" id="feedbackTitle"></div>
+                    <div id="feedbackCorrection"></div>
+                    <div class="feedback-note hidden" id="feedbackNote"></div>
+                </div>
+                <div class="actions-bar">
+                    <button class="btn-primary" id="nextBtn" onclick="nextQuestion()" disabled>السؤال التالي</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="resultScreen" class="card hidden">
+            <div class="score-banner">
+                <div class="score-circle">
+                    <span class="pct" id="finalPct">0%</span>
+                    <span class="raw" id="finalRaw">0 / 0</span>
+                </div>
+                <h2 style="color: var(--gold-light); margin-bottom: 6px;">انتهت الأسئلة! دي نتيجتك الكاملة</h2>
+                <p style="color: var(--text-muted); font-size: 0.92rem;">مراجعة كل سؤال بإجابتك والتصحيح الرسمي بالأسفل.</p>
+                <div class="score-stats">
+                    <span class="stat-pill ok" id="correctCountPill">إجابات صحيحة: 0</span>
+                    <span class="stat-pill bad" id="wrongCountPill">إجابات خاطئة: 0</span>
+                </div>
+            </div>
+            <div class="review-list" id="reviewList"></div>
+            <div style="text-align: center; margin-top: 26px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+                <button class="btn-primary" onclick="restartQuiz()">إعادة الحل من الأول</button>
+                <a href="index.html" class="back-btn" style="padding: 13px 26px;">العودة للمنصة</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            { q: "يُشترط للحصول على براءة الاختراع:", options: ["أن يكون الاختراع جديدًا", "أن ينطوي على خطوة إبداعية", "أن يكون قابلاً للتطبيق الصناعي", "كل الإجابات صحيحة"], correct: 3 },
+            { q: "كلاً مما يأتي قابل لأن يكون اختراعًا ما عدا:", options: ["كل ما يمكن أن يكون قابلاً للتطبيق الصناعي", "الاكتشافات والنظريات العلمية البحتة", "كل ما يسهم في تطور صناعي ملموس", "كل الإجابات خاطئة"], correct: 1 },
+            { q: "يمثل الدين أهم العناصر المؤثرة في تشكيل المنظومة الأخلاقية للفرد وكذلك العقل الجمعي للمجتمع كونه:", options: ["درع للحفاظ على شرف هذه المهنة والعاملين بها", "يساعد بشكل كبير في تصحيح المنظومة الأخلاقية وإدارتها في الطريق الصحيح نحو نمو المجتمع ورقيه", "ملزم للكافة ويخشون عقابه", "كل الإجابات صحيحة"], correct: 1 },
+            { q: "تصرف العامل بناءً على دوافع شخصية بداخله، كأن يتخذ قرارًا بدافع من الذكورية الضارة بقدرات النساء، أو بدافع من العنصرية التي تحرم الأقليات من حقوقهم يعتبر من معطيات:", options: ["تكافؤ الفرص", "التجاوز", "التحيز", "لا توجد إجابة صحيحة"], correct: 2, note: "التحيز هو التمييز غير العادل بين الأشخاص بناءً على دوافع شخصية." },
+            { q: "تؤدي عملية نشر البراءات والاطلاع على الوثائق المتعلقة بها إلى:", options: ["تلافي ازدواج الجهود والنفقات عند البحث عن حلول للمشكلات التقنية", "تحفيز النشاط الابتكاري والإبداعي", "نشر الوعي العلمي والتقني", "كل الإجابات صحيحة"], correct: 3 },
+            { q: "قابلية الاختراع للتطبيق الصناعي تجعل منه يتسع ليشمل:", options: ["الاكتشافات المتعلقة بالطبيعة وقوانينها", "المعادلات الحسابية أو الرياضية", "الأفكار المجردة والنظريات العلمية البحتة", "لا توجد إجابة صحيحة"], correct: 3, note: "لا تُمنح براءة اختراع للاكتشافات الطبيعية أو النظريات البحتة أو المعادلات الحسابية." },
+            { q: "يوفر نظام براءة الاختراع مجموعة من المعطيات وهي:", options: ["نظام يوفر الحماية المعنوية للحقوق القانونية ويعمل على النهوض بالقدرات الابتكارية للمجتمع", "نشر الوعي العلمي والتقني من خلال نشر المعلومات عن الاختراعات والبراءات وإتاحة الفرصة لكل من يهمه", "يوجد المناخ المناسب لنقل التقنية بالضمانات المقترحة لأصحاب البراءات من المواطنين", "كل الإجابات صحيحة"], correct: 3 },
+            { q: "تمثل أخلاقيات العمل المهني:", options: ["مجموعة الاعتبارات الأخلاقية التي يتم غرسها في الفرد من طفولته", "مجموعة المبادئ التي يتم غرسها من قبل الدائرة المحيطة بالشخص بداية من أسرته وعائلته", "مجموعة المبادئ والأطر الأخلاقية التي ينظمها العمل وآلية التعامل فيه", "كل الإجابات صحيحة"], correct: 2 },
+            { q: "ألا يتصرف العامل بناءً على تحيز شخصي بداخله، فلا يتخذ قرارًا بدافع من الذكورية الضارة بقدرات النساء:", options: ["لا يعتبر من قبيل أخلاقيات العمل", "يعتبر من قبيل العرف المهني", "أحد مبادئ أخلاقيات العمل المهني", "قاعدة يفرضها الواقع المحيط والمرتبط ببيئة العمل"], correct: 2 },
+            { q: "لا يشترط في الفكرة الإبداعية للحصول على براءة الاختراع الخاصة بها:", options: ["أن تكون قابلة للتطبيق الصناعي", "ألا تكون نظرية علمية بحتة", "أن تكون فكرة بديهية لرجال الصناعة", "أن يشترك أكثر من مبدع في صياغتها"], correct: 2 },
+            { q: "تجد حقوق الملكية الفكرية أهميتها من خلال:", options: ["تشجيع المنافسة غير المشروعة", "منع المنافسة المشروعة", "محاربة التقليد والتزوير", "جميع الإجابات صحيحة"], correct: 2 },
+            { q: "يُعتبر من قبيل الشفافية التخلي عن أحد المعطيات التالية:", options: ["أن يتخذ أداة مهمة من أجل الحصول على خدمات إضافية أو رشاوى مالية", "أن تحتوي التصريحات على كلمات متعددة التأويل", "عدم مساعدة زملاء المهنة أو العملاء بما يمتلكه من صلاحيات في حدود المسموح له بحيث يقوم بإخفائها", "كل الإجابات صحيحة"], correct: 3 },
+            { q: "تبدو أهمية حماية حقوق الملكية الفكرية في:", options: ["تشجيع المنافسة غير المشروعة", "منع المنافسة المشروعة", "محاربة التقليد والتزوير", "كل الإجابات صحيحة"], correct: 2 },
+            { q: "يُعتبر إعلاء قيمة المحافظة على السرية أحد الضوابط الحاكمة لـ:", options: ["أخلاقيات العمل المهني", "المحافظة على حقوق الملكية الفكرية", "أمن المعلومات", "كل الإجابات صحيحة"], correct: 0 },
+            { q: "يمثل نظام ............... النظام القانوني الذي يمكن من خلاله تسجيل براءة الاختراع في جمهورية مصر العربية:", options: ["نظام الإيداع المطلق", "نظام الأسبقية الشكلية", "نظام الفحص الموضوعي السابق", "نظام الإيداع المقيد"], correct: 2 },
+            { q: "يُعتبر من قبيل المصادر الحاكمة لأخلاقيات المهنة:", options: ["العرف والعادات والتقاليد", "اللوائح التنظيمية لسير العمل", "القانون", "جميع الإجابات صحيحة"], correct: 3 },
+            { q: "يُعتبر من قبيل مصادر أخلاقيات المهنة:", options: ["اللوائح التنظيمية للمهنة والتي تصدرها النقابات", "تكافؤ الفرص", "رفض الرشاوى وأشكال الهدايا المختلفة", "كل الإجابات صحيحة"], correct: 0 },
+            { q: "يُقصد بالشفافية المطلوبة في التزام الموظف أو المسؤول أن:", options: ["ألا تحتوي عباراته على أي إيحاءات خفية كانت أو جنسية", "لا تحتوي تصريحاته على كلمات متعددة التأويل", "أن يساعد زملاء المهنة أو العملاء بما يمتلكه من صلاحيات في حدود المسموح له", "كل الإجابات صحيحة"], correct: 3 },
+            { q: "لكل شركة مجموعة من القواعد والسياسات التنظيمية التي تنظم سير عملها وآلية التعامل بين الأفراد العاملين وبعضهم أو بينهم وبين العملاء الخارجيين، تلك القواعد تتمثل في:", options: ["العرف والقيم السائدة في المجتمع", "لوائح الشركة التنظيمية لسير العمل", "اللوائح التنظيمية للمهنة والتي تصدرها النقابات", "لا توجد إجابة صحيحة"], correct: 1 },
+            { q: "يُعتبر من مصادر أخلاقيات المهنة:", options: ["عدم التجاوز", "الالتزام بالقانون", "عدم التحيز", "كل الإجابات غير صحيحة"], correct: 3 },
+            { q: "أخلاقيات العمل المهني:", options: ["لا تتطلب بالضرورة التوافق مع الأخلاق الشخصية", "ملزمة للجميع من قوى العمل في بيئة تطبيقها", "توفر مزايا شخصية ومهنية", "كل الإجابات صحيحة"], correct: 3 },
+            { q: "يمثل العرف أحد المصادر لأخلاقيات العمل كونه:", options: ["أحد أقوى المثيرات لتصورات الشعوب وكيفية رسم شخصياتهم", "منظومة غير نفعية ويلتزم بها الفرد من تلقاء نفسه بدون أي مثيرات", "انتصار وهمي ناتج عن ثباته ضد المغريات وقوته", "كل الإجابات صحيحة"], correct: 0 },
+            { q: "يُقصد ببراءة الاختراع:", options: ["أي فكرة إبداعية يتوصل إليها المخترع", "الشهادة أو الصك الذي تمنحه الدولة لمالكه", "نظام يوفر الحماية المعنوية للحقوق القانونية ويعمل على النهوض بالقدرات الابتكارية للمجتمع", "كل الإجابات صحيحة"], correct: 1 },
+            { q: "حماية سرية المعلومات:", options: ["أمر غير متصل بأخلاقيات العمل المهني", "أحد المبادئ الحاكمة لأخلاقيات العمل المهني", "قاعدة يفرضها الواقع المحيط والمرتبط ببيئة العمل", "لا توجد إجابة صحيحة"], correct: 1 },
+            { q: "يترتب على نمو البيئة الأخلاقية ببيئة العمل ووجود ضوابط وأطر حاكمة لها:", options: ["ميل العملاء بحيث يصبحوا عملاء مخلصين وذلك عند الوثوق في العامل والمؤسسة التي يتعامل معها", "تعزيز نمو شبكة علاقات محجمة للنواحي الربحية", "تحفيز بيئة العمل الفردي والحد من الروابط بين الزملاء", "جميع الإجابات صحيحة"], correct: 0 },
+            { q: "من الآثار المترتبة على تمسك المهني بمبادئه وأخلاقيات العمل:", options: ["إعفاؤه رسمياً من الامتثال للوائح الداخلية ونظم الشركة", "تخليه عن العمل الجماعي ليركز فقط على طموحه المنفرد", "تقليل عدد العملاء لحصر المعاملات في نطاق ضيق جداً", "تعزيز شبكة علاقاته وتحفيز العمل الجماعي ليصبح نموذجاً يحتذى به"], correct: 3 },
+            { q: "ما هي الغاية الكبرى التي تهدف إليها أخلاقيات العمل المهني في علاقتها بالمجتمع ككل؟", options: ["تقييد حركة المهنيين ومنع انتقالهم بين الشركات المنافسة", "إلغاء الفروق التنافسية بين الشركات وإجبارها على بيع منتج موحد", "توحيد القوانين الدولية وإلغاء الأعراف والتقاليد المحلية", "دراسة التبعات الأخلاقية للقرارات ومساعدة المجتمع في النمو والرقي من خلال منظومة صواب منضبطة"], correct: 3 },
+            { q: "ما هو المحذور الذي نبه إليه بخصوص الدين كمصدر لأخلاقيات المهنة؟", options: ["أن الدين لا يحتوي على تشريعات تنظم العمل المؤسسي", "إمكانية إساءة الأشخاص لتفسيراتهم الفردية للدين فيبررون السرقة أو التمييز العنصري", "أن تأثير الدين يتلاشى كلياً عند دخول بيئة الشركات الدولية", "اقتصار أثر الدين على العبادات الشعائرية دون الأخلاق والمعاملات"], correct: 1 },
+            { q: "تستند لوائح الشركة التنظيمية في طريقة صياغتها وتطبيقها على:", options: ["الوازع الأخلاقي والمجتمعي وكذلك القانوني", "الربحية المالية والتسويق الرقمي والمنافسة السوقية", "تقييم الأداء السنوي وساعات العمل ومعدل دوران العمالة", "الضمير الفردي الخالص بمعزل تام عن قوانين الدولة"], correct: 0 },
+            { q: "ما الذي يمنح القانون ميزة تفوق على بقية مصادر الأخلاق في إلزام الأفراد؟", options: ["خشية الأفراد من العقوبة القانونية الصارمة وتحاشي الوقوع تحت طائلتها حتى لو تجاهلوا الدين والعرف", "كونه نابعاً من التقاليد العائلية المغروسة في الطفولة", "قدرته على منح مميزات استثنائية لرجال الأعمال والشركات", "اعتماده الحصري على النوايا والمشاعر النفسية غير المكتوبة"], correct: 0 },
+            { q: "القول بأن الأخلاق الشخصية وأخلاقيات المهنة مترادفان لنفس المعنى:", options: ["حكم صحيح تماماً ومطلق في كافة البيئات الوظيفية", "افتراض لم يفصل فيه المؤلف وتركه مفتوحاً للاجتهاد", "توصيف ينطبق فقط على المهن الطبية والقضائية دون غيرها", "ظن خاطئ وصحيح في نفس الوقت، حيث تستمد الأخلاق المهنية فعاليتها من الشخصية لكنهما ليسا بالمعنى ذاته"], correct: 3 },
+            { q: "أي من الممارسات التالية اعتبرها النص سلوكاً لا أخلاقياً مهنياً صريحاً في بيئة العمل؟", options: ["تقديم مميزات حصرية لكبار العملاء وفق لوائح المؤسسة", "قيام مدرس بنشر درجات تلاميذه الضعفاء", "تفضيل مصلحة الشركة على المصالح الشخصية عند التعاقدات", "التزام العامل بالزي الرسمي للمؤسسة احتراماً للعرف"], correct: 1 },
+            { q: "تتميز المنظومة الأخلاقية الفردية (الضمير الحي) بأنها منظومة:", options: ["مفروضة قسراً بنصوص لوائح النقابات والشركات", "عديمة التأثير إذا غابت الرقابة القانونية الصارمة", "غير نفعية يلتزم بها الفرد تلقائياً، ولكنها تمنحه راحة داخلية وشعوراً بانتصار ثباته ضد المغريات", "متغيرة يومياً حسب الضغوط الخارجية المحيطة بالفرد"], correct: 2 },
+            { q: "استغلال الكشوف الطبية للمرضى كدراسات حالة للتشخيص دون إذن:", options: ["إجراء يدخل ضمن اللوائح الاستثنائية لعملاء الـ VIP", "تصرف مباح شريطة ألا يتم ذكر اسم المريض الحقيقي", "تطبيق مثالي لمفهوم الشفافية بين الطبيب والمجتمع", "عمل براق يظهر المهارة لكنه يفتقر لأهم عناصر العمل الاحترافي وهي أخلاقيات المهنة"], correct: 3 },
+            { q: "ما هو العنصر الحاسم الذي يجعل العمل احترافياً حتى لو أُنجزت المهام بنجاح ونظام؟", options: ["سرعة إنجاز المهام وزيادة الإنتاجية الكمية", "الامتثال الحرفي للحد الأدنى من المتطلبات التعاقدية فقط", "أخلاقيات العمل المهني والمنظور الأخلاقي لكيفية الأداء", "حجم التفاعل والشهرة عبر منصات التواصل الاجتماعي"], correct: 2 },
+            { q: "ما هي العقوبة القصوى المترتبة على مخالفة الكود الأخلاقي للنقابات المهنية؟", options: ["الاكتفاء بلفت نظر رسمي مع تعنيف لفظي", "الحبس مع الأشغال الشاقة بحكم المحكمة الجنائية", "الشطب من النقابة والحظر من ممارسة المهنة على الفور", "خفض الدرجة الوظيفية للموظف وحرمانه من العلاوات"], correct: 2 },
+            { q: "أي من الإجراءات التالية وردت كتدرج للإجراءات المهنية في الشركات من المخفف إلى الأشد؟", options: ["مصادرة المستحقات المالية السابقة للموظف وطرده", "الحرمان من الترقية فقط دون تطبيق أي جزاء مكتوب", "الفصل النهائي مباشرة دون إخطار", "لفت النظر أو التعنيف اللفظي وصولاً إلى الجزاءات الكبيرة أو رفد الموظف"], correct: 3 },
+            { q: "ما الحل المقترح لمعالجة الانحرافات الناتجة عن التفسير الخاطئ للدين في بيئة القيم والأخلاق؟", options: ["التثقيف الجيد والمستنير وتصحيح المفاهيم المغلوطة المنتسبة إليه", "ترك الأمر للضمير الفردي دون أي تدخل مجتمعي", "سن عقوبات جنائية فورية دون توعية سابقة", "استبعاد الدين تماماً من مصادر أخلاقيات العمل"], correct: 0 },
+            { q: "ضرب النص مثلاً على التمايز والتعارض الظاهري بين الأخلاق الشخصية وأخلاقيات المهنة بـ:", options: ["إفشاء الطبيب لسر مريض مصاب بمرض معدٍ", "الامتثال للزي الموحد في الشركات الشرقية", "رفض الموظف قبول هدايا الموردين في المناسبات", "منح مميزات حصرية لعملاء الـ (VIP) دون غيرهم"], correct: 0 },
+            { q: "وصف لوائح النقابات المهنية بتشبيه بلاغي دقيق يعكس وظيفتها المزدوجة، حيث وصفها بأنها:", options: ["درع للحفاظ على شرف المهنة وسيف لإيقاف أي دخيل قد يضر بها", "بوصلة للنجاح وسفينة لعبور الأزمات الاقتصادية", "منبر إعلامي ومنظومة عقابية مشددة", "ميزان للعدالة وقيد على الحريات غير المسؤولة"], correct: 0 },
+            { q: "كيف تنظر إلى العلاقة بين مصادر أخلاقيات المهنة الستة (الضمير، العرف، اللوائح، النقابات، الدين، القانون)؟", options: ["مصادر لا يتعامل معها بشكل فردي، بل هي توليفة من المعايير الملزمة المتكاملة", "مصادر ثانوية يرجع إليها فقط عند حدوث نزاع قضائي معقد", "مصادر متعارضة يستحيل الجمع بينها في مؤسسة واحدة", "مصادر افتراضية يمكن استبدالها برغبة صاحب العمل فقط"], correct: 0 },
+            { q: "أي العبارات الآتية تمثل بدقة مفهوم الأخلاق الشخصية؟", options: ["قواعد استثنائية تمنح لبعض العملاء المميزين دون غيرهم", "مبادئ تنظم حقوق وواجبات أعضاء المهنة الواحدة", "تشريعات تقرها النقابات وتُسحب بموجبها تراخيص الممارسة", "نصوص قانونية تصدرها الدولة لفرض عقوبات على المخالفين", "كود داخلي يغرس منذ الطفولة ويستمر تأثيره طوال الحياة ويورث لمن بعده"], correct: 4 },
+            { q: "تُعرف أخلاقيات العمل المهني من زاوية طبيعة أدائها المؤسسي بأنها:", options: ["الضمير الحي للعمل الاحترافي الذي لا يقتصر على استيفاء الحد الأدنى من المسؤوليات", "الموازنة بين الربح المالي وتخفيض التكاليف التشغيلية", "مجموعة التقاليد الموروثة التي لا تتغير بتغير بيئة الأعمال", "اللوائح الجزائية المكتوبة المطبقة في النقابات العمالية حصراً"], correct: 0 },
+            { q: "ما هي الفئات المهنية كأكثر المستفيدين من التمسك بأخلاقيات المهنة لحاجتهم المستمرة لقائمة عملاء دائمة؟", options: ["الأطباء والإعلاميون والمدرسون والمحاسبون", "الموظفون الحكوميون وأعضاء المجالس النيابية", "العمال الحرفيون وسائقو النقل العام", "المبرمجون والمهندسون والمحامون ومندوبو المبيعات", "المديرون التنفيذيون ومسؤولو الموارد البشرية"], correct: 3 },
+            { q: "كيف يؤثر العرف في أخلاقيات المهنة؟", options: ["يمنح الموظف الحق القانوني في استغلال صلاحياته بحرية", "يلزم الفرد بالانضمام إلى النقابة العمالية قبل بدء العمل", "يحدد فقط الرواتب والأجور الشهرية للعاملين", "يلغي صلاحيات وسلطات الإدارة العليا إذا تعارضت مع التقاليد", "يجعل من مسألة معينة، كالزي، عنصراً فعالاً قد تعد مخالفته في بعض المجتمعات الشرقية مخالفة لأخلاقيات المهنة"], correct: 4 }
+        ];
+
+        const letters = ["أ", "ب", "ج", "د", "هـ"];
+        let currentIndex = 0, score = 0, userAnswers = [];
+
+        document.getElementById("totalCountLabel").textContent = `${questions.length} سؤال اختياري`;
+
+        function startQuiz() {
+            currentIndex = 0; score = 0; userAnswers = [];
+            document.getElementById("startScreen").classList.add("hidden");
+            document.getElementById("resultScreen").classList.add("hidden");
+            document.getElementById("quizScreen").classList.remove("hidden");
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const item = questions[currentIndex], total = questions.length;
+            document.getElementById("progressText").textContent = `السؤال ${currentIndex + 1} من ${total}`;
+            document.getElementById("liveScoreText").textContent = `الدرجة: ${score} / ${userAnswers.length}`;
+            document.getElementById("progressFill").style.width = `${(currentIndex / total) * 100}%`;
+            document.getElementById("qBadge").textContent = `سؤال رقم ${currentIndex + 1}`;
+            document.getElementById("qText").textContent = item.q;
+
+            const optionsList = document.getElementById("optionsList");
+            optionsList.innerHTML = "";
+            item.options.forEach((optText, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerHTML = `<span class="option-letter">${letters[idx]}</span><span>${optText}</span>`;
+                btn.onclick = () => selectAnswer(idx);
+                optionsList.appendChild(btn);
+            });
+
+            document.getElementById("feedbackBox").className = "feedback-box";
+            document.getElementById("feedbackNote").classList.add("hidden");
+            const nextBtn = document.getElementById("nextBtn");
+            nextBtn.disabled = true;
+            nextBtn.textContent = (currentIndex === total - 1) ? "عرض النتيجة النهائية" : "السؤال التالي";
+        }
+
+        function selectAnswer(selectedIdx) {
+            const item = questions[currentIndex], isCorrect = selectedIdx === item.correct;
+            userAnswers.push({ q: item.q, options: item.options, selected: selectedIdx, correct: item.correct, isCorrect, note: item.note || "" });
+            if (isCorrect) score++;
+
+            document.querySelectorAll(".option-btn").forEach((btn, idx) => {
+                btn.disabled = true;
+                if (idx === item.correct) btn.classList.add("correct");
+                else if (idx === selectedIdx && !isCorrect) btn.classList.add("wrong");
+            });
+
+            const fb = document.getElementById("feedbackBox");
+            const fbTitle = document.getElementById("feedbackTitle");
+            const fbCorr = document.getElementById("feedbackCorrection");
+            const fbNote = document.getElementById("feedbackNote");
+
+            if (isCorrect) {
+                fb.className = "feedback-box show is-correct";
+                fbTitle.textContent = "✓ إجابة صحيحة!";
+                fbCorr.textContent = `أحسنت! الإجابة الصحيحة هي: (${letters[item.correct]}) ${item.options[item.correct]}`;
+            } else {
+                fb.className = "feedback-box show is-wrong";
+                fbTitle.textContent = "✗ إجابة خاطئة!";
+                fbCorr.innerHTML = `إجابتك: ${item.options[selectedIdx]}<br><strong>التصحيح: (${letters[item.correct]}) ${item.options[item.correct]}</strong>`;
+            }
+
+            if (item.note) { fbNote.textContent = "ملحوظة: " + item.note; fbNote.classList.remove("hidden"); }
+            document.getElementById("liveScoreText").textContent = `الدرجة: ${score} / ${userAnswers.length}`;
+            document.getElementById("progressFill").style.width = `${((currentIndex + 1) / questions.length) * 100}%`;
+            document.getElementById("nextBtn").disabled = false;
+        }
+
+        function nextQuestion() {
+            if (currentIndex < questions.length - 1) { currentIndex++; renderQuestion(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+            else showResults();
+        }
+
+        function showResults() {
+            document.getElementById("quizScreen").classList.add("hidden");
+            document.getElementById("resultScreen").classList.remove("hidden");
+            const total = questions.length, pct = Math.round((score / total) * 100);
+            document.getElementById("finalPct").textContent = `${pct}%`;
+            document.getElementById("finalRaw").textContent = `${score} / ${total}`;
+            document.getElementById("correctCountPill").textContent = `إجابات صحيحة: ${score}`;
+            document.getElementById("wrongCountPill").textContent = `إجابات خاطئة: ${total - score}`;
+
+            const reviewList = document.getElementById("reviewList");
+            reviewList.innerHTML = "";
+            userAnswers.forEach((ans, i) => {
+                const div = document.createElement("div");
+                div.className = "review-item" + (ans.isCorrect ? "" : " wrong-item");
+                let html = `<div class="review-q">${i + 1}. ${ans.q}</div><div class="review-ans">`;
+                if (ans.isCorrect) html += `إجابتك: <span class="user-ok">✓ ${ans.options[ans.selected]}</span>`;
+                else html += `إجابتك: <span class="user-bad">✗ ${ans.options[ans.selected]}</span><br>الإجابة الصحيحة: <span class="right-ans">✓ ${ans.options[ans.correct]}</span>`;
+                html += `</div>`;
+                if (ans.note) html += `<div class="review-note">💡 ${ans.note}</div>`;
+                div.innerHTML = html;
+                reviewList.appendChild(div);
+            });
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function restartQuiz() { startQuiz(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    </script>
+</body>
+</html>
